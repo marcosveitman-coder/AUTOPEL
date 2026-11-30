@@ -2,13 +2,17 @@
 Junta os pkl do extrai_57.py, pega o nome fantasia no cadastro do TOTVS (Clientes - SQL.csv, por código + loja;
 sem fantasia no cadastro → razão social da nota) e grava uma aba RESUMO, uma aba por medida (fantasia × 2025 × 2026,
 soma da VLR_TOTAL) e uma aba DETALHE com as linhas usadas.
-Uso: python monta_57.py "<Clientes - SQL.csv>" <saida.xlsx> <x57_1.pkl> [<x57_2.pkl> ...]"""
+Uso: python monta_57.py "<Clientes - SQL.csv>" <saida.xlsx> [--vendedor <COD_VENDEDOR>] <x57_1.pkl> [<x57_2.pkl> ...]
+--vendedor: só as notas com esse COD_VENDEDOR (vendedor da nota)."""
 import sys, csv, pickle, datetime as dt, collections
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
 CLI, SAI, PKLS = sys.argv[1], sys.argv[2], sys.argv[3:]
+VEND = None
+if PKLS and PKLS[0] == '--vendedor':
+    VEND, PKLS = PKLS[1], PKLS[2:]
 MEDS = ['57X16', '57X18', '57X20', '57X22', '57X24']
 ANOS = [2025, 2026]
 csv.field_size_limit(10 ** 8)
@@ -33,17 +37,20 @@ linhas = []
 for p in PKLS:
     linhas += pickle.load(open(p, 'rb'))['linhas']
 tab = {m: collections.defaultdict(lambda: {a: 0.0 for a in ANOS}) for m in MEDS}
-det, sem_cad = [], 0
+det, sem_cad, vnomes = [], 0, collections.Counter()
 for x in linhas:
     d = data(x['emissao'])
     if d.year not in ANOS: continue
+    if VEND and x.get('vend') != VEND: continue
     fa, rz = fant.get((x['cli'], x['loja']), ('', ''))
     if not fa and not rz: sem_cad += 1
     nome = (fa or x['cliente'] or rz).upper().strip()
     v = float(x['vlr'] or 0)
+    vnomes[x.get('vendnome', '')] += 1
     tab[x['med']][nome][d.year] += v
     det.append([x['med'], d, d.year, nome, x['cliente'], x['cli'], x['loja'], x['cnpj'], x['prod'], v])
 
+vnome = vnomes.most_common(1)[0][0] if vnomes else ''
 wb = Workbook()
 B = Font(bold=True); BW = Font(bold=True, color='FFFFFF'); FILL = PatternFill('solid', fgColor='1F4E78')
 TOT = PatternFill('solid', fgColor='D9E1F2'); MOEDA = '"R$" #,##0.00'; fina = Side(style='thin', color='BFBFBF')
@@ -56,6 +63,7 @@ def cab(ws, linha, cols):
 
 res = wb.active; res.title = 'RESUMO'
 res['A1'] = 'Faturamento (VLR_TOTAL) dos produtos com 57x16 / 57x18 / 57x20 / 57x22 / 57x24 na DES_PROD'; res['A1'].font = Font(bold=True, size=12)
+res['A3'] = ('Só COD_VENDEDOR ' + VEND + ' (' + vnome + ')') if VEND else ''
 res['A2'] = 'Bases: faturamento 2025 (jan_jun), 2025 (jul_dez), 2026 (jan_jul), 2026 (ago_ontem, até 18/11/2026). Devoluções/valores negativos somados como vêm.'
 cab(res, 4, ['MEDIDA', 'FATURAMENTO 2025', 'FATURAMENTO 2026', 'TOTAL', 'CLIENTES (FANTASIA)'])
 lin = 5
@@ -71,6 +79,34 @@ for c in range(1, 6): res.cell(lin, c).fill = TOT; res.cell(lin, c).font = B
 for rr in res.iter_rows(min_row=5, max_row=lin, min_col=2, max_col=4):
     for c in rr: c.number_format = MOEDA
 for c, w in zip('ABCDE', [20, 20, 20, 20, 20]): res.column_dimensions[c].width = w
+
+# CLIENTES: uma linha por nome fantasia, soma das 5 medidas + abertura por medida
+wc = wb.create_sheet('CLIENTES')
+cols = ['NOME FANTASIA', 'FATURAMENTO 2025', 'FATURAMENTO 2026', 'TOTAL 2025+2026']
+for m in MEDS:
+    cols += [f"{m.replace('X','x')} 2025", f"{m.replace('X','x')} 2026"]
+cab(wc, 1, cols)
+todos = sorted({n for m in MEDS for n in tab[m]},
+               key=lambda n: -sum(tab[m][n][a] for m in MEDS if n in tab[m] for a in ANOS))
+for i, nome in enumerate(todos, 2):
+    wc.cell(i, 1, nome)
+    s = {a: sum(tab[m][nome][a] for m in MEDS if nome in tab[m]) for a in ANOS}
+    wc.cell(i, 2, round(s[2025], 2)); wc.cell(i, 3, round(s[2026], 2)); wc.cell(i, 4, f'=B{i}+C{i}')
+    for k, m in enumerate(MEDS):
+        v = tab[m][nome] if nome in tab[m] else {2025: 0, 2026: 0}
+        wc.cell(i, 5 + 2 * k, round(v[2025], 2) or None); wc.cell(i, 6 + 2 * k, round(v[2026], 2) or None)
+n = len(todos) + 2
+wc.cell(n, 1, 'TOTAL').font = B
+for c in range(2, len(cols) + 1):
+    L = get_column_letter(c)
+    wc.cell(n, c, f'=SUM({L}2:{L}{n-1})')
+for c in range(1, len(cols) + 1): wc.cell(n, c).fill = TOT; wc.cell(n, c).font = B
+for rr in wc.iter_rows(min_row=2, max_row=n, min_col=2, max_col=len(cols)):
+    for c in rr: c.number_format = MOEDA
+wc.column_dimensions['A'].width = 45
+for c in range(2, len(cols) + 1): wc.column_dimensions[get_column_letter(c)].width = 17
+wc.freeze_panes = 'B2'; wc.auto_filter.ref = f'A1:{get_column_letter(len(cols))}{n-1}'
+print('CLIENTES', len(todos))
 
 for m in MEDS:
     ws = wb.create_sheet(m.replace('X', 'x'))

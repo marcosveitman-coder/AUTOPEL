@@ -26,3 +26,12 @@ Soma por arquivo (2025: 44,0 + 45,9 mi; 2026: 39,2 + 27,2 mi) = total das 5 tabe
 
 ## Scripts
 `scripts cruzamento/avulsos/medidas_57/extrai_57.py` (1 processo por arquivo, ~5 min em paralelo) → `monta_57.py`.
+
+## 2ª parte — aba CLIENTES e versão de um vendedor
+- Aba **CLIENTES** no arquivo geral: uma linha por nome fantasia (802), soma das 5 medidas em 2025, 2026 e total, mais a
+  abertura 2025/2026 por medida. Soma igual à das 5 abas.
+- Versão filtrada por um COD_VENDEDOR (vendedor da nota), pedida pelo usuário: `monta_57.py --vendedor <código>`, arquivo
+  `faturamento bobinas 57x (2025-2026) - vendedor <código>.xlsx`. 549 linhas, 21 clientes (fantasia). O `extrai_57.py`
+  passou a guardar COD_VENDEDOR e NOME_VENDEDOR.
+- Pendente: no cadastro, algumas lojas têm o **endereço** no N Fantasia (ex.: "AV DR … 3333"), e a mesma empresa aparece
+  com fantasias diferentes (com/sem ponto, "MERCADOPAGO.COM" × "MERCADO PAGO"). Perguntar se usa a razão social nesses casos.

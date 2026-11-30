@@ -17,7 +17,7 @@ for ws in wb.worksheets:
     for r in it:
         cab = [str(v).strip() if v is not None else '' for v in r]
         if 'DES_PROD' in cab and 'VLR_TOTAL' in cab:
-            ix = {k: cab.index(k) for k in ['EMISSAO', 'COD_CLI', 'COD_LOJA', 'CNPJ', 'CLIENTE', 'DES_PROD', 'VLR_TOTAL']}
+            ix = {k: cab.index(k) for k in ['EMISSAO', 'COD_CLI', 'COD_LOJA', 'COD_VENDEDOR', 'NOME_VENDEDOR', 'CNPJ', 'CLIENTE', 'DES_PROD', 'VLR_TOTAL']}
             break
     if ix is None:
         continue
@@ -30,6 +30,7 @@ for ws in wb.worksheets:
         if not m:
             continue
         out.append(dict(emissao=r[ix['EMISSAO']], cli=str(r[ix['COD_CLI']] or '').strip(), loja=str(r[ix['COD_LOJA']] or '').strip(),
+                        vend=str(r[ix['COD_VENDEDOR']] or '').strip(), vendnome=str(r[ix['NOME_VENDEDOR']] or '').strip(),
                         cnpj=str(r[ix['CNPJ']] or '').strip(), cliente=str(r[ix['CLIENTE']] or '').strip(),
                         prod=str(d).strip(), med='57X' + m.group(1), vlr=r[ix['VLR_TOTAL']], aba=ws.title))
 wb.close()
