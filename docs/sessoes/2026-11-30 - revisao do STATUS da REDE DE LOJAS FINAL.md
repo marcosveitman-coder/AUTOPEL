@@ -28,15 +28,16 @@ grupo de cliente, nome fantasia e razão social.
 - **Rede regional (uma UF) com cliente achado pelo nome em outra UF = homônimo** (5 casos).
 - Aceitos: a própria rede com outra razão social e franqueado de franquia nacional.
 
-## Resultado (aguardando aprovação do usuário — nada gravado no MAPA)
+## Resultado (aprovado e gravado em 30/11)
 - 5 redes mudam de status: 3 de NÃO É CLIENTE para INATIVO (franqueado cadastrado) e 2 de ATIVO para INATIVO (a última compra
   passou de 360 dias desde a gravação anterior).
 - 17 redes mantêm o status com a última compra mais recente.
 - As demais conferem com a aba.
 
 ## Pendente
-- Aprovação; depois gravar W (status), Y (data) e AA (como foi achado) só nas 22 linhas, célula por célula, numa cópia,
-  conferindo as outras abas.
+- Gravado com `lojas_gravacao.py` → `grava_celulas.ps1` (cópia, célula por célula): 27 células (W, Y e AA de 22 linhas; AA só nas
+  redes que não tinham vínculo). Conferido em todas as abas: só essas 27 células mudaram. Backup no scratchpad.
+- Os números fixos de potencial da ORGANOGRAMA não acompanham: 2 redes saíram do ATIVO (o potencial de rede de lojas sobe 2).
 - A coluna Z (vendedor do cadastro) não foi revista.
 
 ## Lições
