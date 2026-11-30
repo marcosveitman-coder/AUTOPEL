@@ -62,6 +62,14 @@ Planilha de conferência (razão, fantasia, CNAE, UF, como foi achado, qualifica
   do QSA, a AO/AQ passa a ter o nome da pessoa do link. Conferência com nome, cargo no perfil, como achou e link.
 - Bugs da rotina: `''` dentro de string virou backspace (cargo nunca casava); lote de 20 estourou o tempo do navegador.
 
+## Desempate automático de 30/11 (tarefa agendada)
+- 94 ambíguas sem decisão (120 no total, 26 já decididas). Pesquisadas 7 lojas de nome mais próprio (marca em redes
+  sociais + cidade): **0 resolvidas, 94 continuam ambíguas**. Gastos 14 créditos Firecrawl.
+- Motivo: os resultados só trouxeram sites de consulta de CNPJ (não desempatam) ou perfis de Instagram sem cidade, ou
+  homônimos de outras cidades. Nenhuma pista apontou para um único candidato; por isso nenhuma decisão foi gravada.
+- Planilha **não** alterada (sem decisão nova, `desempata.py`, `qsa.py`, `pessoas.py` e `grava_crm.py` não rodaram).
+- Para avançar: olhar a página da loja no TikTok (cidade de envio) à mão, ou aceitar o nível "PROVÁVEL".
+
 ## Pendências / ideias
 - Os 98 ambíguos restantes podem ser resolvidos (Firecrawl renova o crédito no dia seguinte) olhando a loja (cidade, produto) ou pela página da loja no TikTok, que não abre aqui.
 - Gerente (AS/AT) ficou em branco: o QSA não tem e loja pequena não tem gerente público.
