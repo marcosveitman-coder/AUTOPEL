@@ -427,8 +427,9 @@ Armadilhas reais já vistas:
 - gravada pelo Excel (COM) numa cópia. Conferir as outras abas célula a célula; nos nomes definidos só entra a área de
   impressão.
 - **a aba ORGANOGRAMA do arquivo tem um layout anterior ao do `org_layout.py`** (resumo e legenda depois das caixas).
-  Não regravar pelo `org_layout.py`: para mudar números, usar `org_potencial.py` + `org_potencial.ps1`, que trocam só as
-  células de potencial e de carteira (desde 10/11) e inserem as linhas novas da tabela de potencial (05/11);
+  **Desde 16/11 a aba foi regravada pelo `org_layout.py` (3 métricas) e o `org_potencial.py` não acha mais o cabeçalho.**
+  Para atualizar o potencial depois de mudar status: `org_dados` → `org_layout` → `org_impressao` → `org_detalhe` e, numa cópia,
+  `org_detalhe.ps1` → `org_grava.ps1` (layout) → `org_grava.ps1` (impressão); conferir com `org_confere.py` (30/11);
 - potencial desde 05/11: também POSTOS E CONVENIENCIAS, ESTACIONAMENTOS e PET SHOP (coluna W das abas FINAL novas);
 - **duplo clique nos números da impressão** (06/11): o MAPA virou **MAPA MERCADO V2.xlsm**. A macro (`organograma/vba_*.txt`)
   monta a aba DETALHE na hora, e nenhuma lista fica guardada no arquivo. Detalhes no LEIA-ME da pasta:

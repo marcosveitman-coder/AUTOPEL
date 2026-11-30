@@ -45,3 +45,12 @@ grupo de cliente, nome fantasia e razão social.
 - Nome de uma palavra (nome de rua, de pessoa, palavra comum) pega muita coisa errada: vínculo fraco precisa de revisão à mão e de
   trava de UF para rede regional.
 - O status por 360 dias muda sozinho com o tempo: rever a data, não só o vínculo.
+
+## 2ª parte — potencial da ORGANOGRAMA atualizado
+- O `org_potencial.py` não serve mais (procura o cabeçalho "OPORTUNID.", que saiu quando a aba ganhou as 3 métricas em 16/11). O
+  caminho atual é o de 16/11: `org_dados` → `org_layout` → `org_impressao` → `org_detalhe` (com o Ultimo faturamento do dia) e,
+  numa cópia, `org_detalhe.ps1` → `org_grava.ps1` (layout) → `org_grava.ps1` (impressão). Anotado no CLAUDE.md.
+- O organograma estava com os números anteriores às revisões de status feitas depois de 17/11: mudaram rede de lojas (+1 rede),
+  alimentação (−3), postos (−1) e drogarias (−1), as contagens da Ale Dayan de 4 listas TOP 50 e as caixas/PDV correspondentes.
+- Conferido: só mudaram ORGANOGRAMA (94 células), ORGANOGRAMA impressao (81) e CONFIG DETALHE (82), todas números de potencial
+  (e a data da configuração); outras abas, dinâmicas, caches e nomes definidos iguais; mesmas 10 quebras de página.
