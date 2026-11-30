@@ -33,5 +33,8 @@ Soma por arquivo (2025: 44,0 + 45,9 mi; 2026: 39,2 + 27,2 mi) = total das 5 tabe
 - Versão filtrada por um COD_VENDEDOR (vendedor da nota), pedida pelo usuário: `monta_57.py --vendedor <código>`, arquivo
   `faturamento bobinas 57x (2025-2026) - vendedor <código>.xlsx`. 549 linhas, 21 clientes (fantasia). O `extrai_57.py`
   passou a guardar COD_VENDEDOR e NOME_VENDEDOR.
-- Pendente: no cadastro, algumas lojas têm o **endereço** no N Fantasia (ex.: "AV DR … 3333"), e a mesma empresa aparece
-  com fantasias diferentes (com/sem ponto, "MERCADOPAGO.COM" × "MERCADO PAGO"). Perguntar se usa a razão social nesses casos.
+- **3ª parte (decisão do usuário):** fantasia que é um endereço (tipo de logradouro solto + número, ex. "AV DR … 3333",
+  "GETNET - RUA … 383") → razão social da nota (122 linhas no geral). Nome sem ponto final, espaços repetidos e sem
+  LTDA/S.A/S/A/EIRELI/ME/EPP no fim, para a fantasia e a razão da mesma empresa caírem na mesma linha. Resultado: 786
+  clientes no geral e 18 na versão do vendedor; totais iguais. Duas pessoas jurídicas diferentes do mesmo grupo
+  (ex.: instituição de pagamento × representações) continuam em linhas separadas.

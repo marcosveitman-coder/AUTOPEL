@@ -1,10 +1,11 @@
 """Faturamento das bobinas 57x16..57x24 (30/11/2026) — passo 2: monta a planilha.
 Junta os pkl do extrai_57.py, pega o nome fantasia no cadastro do TOTVS (Clientes - SQL.csv, por código + loja;
-sem fantasia no cadastro → razão social da nota) e grava uma aba RESUMO, uma aba por medida (fantasia × 2025 × 2026,
+sem fantasia no cadastro, ou fantasia que é um endereço → razão social da nota; ponto final e espaços repetidos
+saem do nome) e grava uma aba RESUMO, uma aba por medida (fantasia × 2025 × 2026,
 soma da VLR_TOTAL) e uma aba DETALHE com as linhas usadas.
 Uso: python monta_57.py "<Clientes - SQL.csv>" <saida.xlsx> [--vendedor <COD_VENDEDOR>] <x57_1.pkl> [<x57_2.pkl> ...]
 --vendedor: só as notas com esse COD_VENDEDOR (vendedor da nota)."""
-import sys, csv, pickle, datetime as dt, collections
+import sys, re, csv, pickle, datetime as dt, collections
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
@@ -37,14 +38,21 @@ linhas = []
 for p in PKLS:
     linhas += pickle.load(open(p, 'rb'))['linhas']
 tab = {m: collections.defaultdict(lambda: {a: 0.0 for a in ANOS}) for m in MEDS}
-det, sem_cad, vnomes = [], 0, collections.Counter()
+det, sem_cad, vnomes, n_end = [], 0, collections.Counter(), 0
+# tipo de logradouro como palavra solta seguido, mais adiante, de um número ("AV DR X 3333", "GETNET - RUA Y 383")
+TIPO = re.compile(r'(\s+(LTDA|S\.?\s?A|S/A|EIRELI|ME|EPP)\.?)+$')
+ENDERECO = re.compile(r'(^|[\s\-])(AV|AVENIDA|RUA|ESTRADA|EST|RODOVIA|ROD|VIA|ALAMEDA|TRAVESSA|PRACA)\.?\s+\S.*\d')
 for x in linhas:
     d = data(x['emissao'])
     if d.year not in ANOS: continue
     if VEND and x.get('vend') != VEND: continue
     fa, rz = fant.get((x['cli'], x['loja']), ('', ''))
     if not fa and not rz: sem_cad += 1
-    nome = (fa or x['cliente'] or rz).upper().strip()
+    if ENDERECO.search(fa.upper()):  # fantasia com endereço (decisão do usuário, 30/11) → razão social
+        fa = ''
+        n_end += 1
+    nome = re.sub(r'\s+', ' ', (fa or x['cliente'] or rz).upper()).strip().rstrip('.').strip()
+    nome = TIPO.sub('', nome).strip(' .-') or nome  # sem LTDA/S.A/EIRELI/ME/EPP no fim: fantasia e razão da mesma empresa juntam
     v = float(x['vlr'] or 0)
     vnomes[x.get('vendnome', '')] += 1
     tab[x['med']][nome][d.year] += v
@@ -132,7 +140,7 @@ for c, w in zip('ABCDEFGHIJ', [9, 12, 7, 40, 45, 9, 9, 20, 60, 16]): wd.column_d
 wd.freeze_panes = 'A2'; wd.auto_filter.ref = f'A1:J{len(det)+1}'
 wb.save(SAI)
 
-print('linhas', len(det), 'sem cadastro', sem_cad)
+print('linhas', len(det), 'sem cadastro', sem_cad, 'fantasia com endereco', n_end)
 g = {a: 0.0 for a in ANOS}
 for m in MEDS:
     s = {a: sum(v[a] for v in tab[m].values()) for a in ANOS}
