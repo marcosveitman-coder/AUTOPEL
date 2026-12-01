@@ -53,3 +53,33 @@
 - O CRM (Laravel + Inertia) expõe as rotas no `window.Ziggy`: dá para ver o que existe sem clicar em tudo.
 - O login do usuário estava no Chrome dele; o navegador embutido não compartilha sessão.
 - A nota fiscal sai no nome do diretor: venda por vendedor só pela carteira do cliente.
+
+## 4. O MAPA voltou para a versão da manhã (18:33) e foi reposto
+- Às 18:33 o MAPA ficou byte a byte igual à cópia das 10h (antes de qualquer gravação do dia): sumiram o status, o organograma
+  e a aba "evolução 2026". Provável: uma cópia aberta desde de manhã em outro lugar foi salva por cima, ou o OneDrive
+  sincronizou uma versão antiga. A aba TRACKING que o usuário disse ter criado também não estava no arquivo.
+- Como o arquivo era idêntico ao da manhã (nenhuma edição do usuário a perder), foi reposta a versão final do dia (cópia
+  conferida, com a macro testada). Lição: antes de gravar, comparar o MAPA com a última cópia gravada; se voltou, parar e avisar.
+
+## 5. Aba TRACKING (painel com segmentação de dados)
+- Pedido: no MAPA, aba TRACKING com o racional da "2024 vs 2025 (Visao Cliente)" do TRACKING AUTOPEL v3, mais visão de
+  segmentos e de clientes por status, para medir a evolução e o engajamento dos vendedores com as listas de prospecção.
+- Scripts em `scripts cruzamento/avulsos/tracking/`:
+  1. `vendas_base.py`: faturamento 2025 e 2026 (arquivos "faturamento AAAA (...).xlsx" + FAT do mês para os dias depois do
+     último arquivo) → soma por ano, mês, semana ISO (2026), código de cliente e família (BOBINA/ETIQUETA/TAG/VOLANTE/
+     SUPRIMENTOS). 71.867 chaves, dados até 30/11/2026;
+  2. `tabelas.py`: três bases — VENDAS (com atributos do cliente), CLIENTES (status de hoje como o CRM, aderência do CRM,
+     venda 2025 e 2026 no período comparável, movimento novo/recuperado/mantido/perdido, veio de lead) e LEADS (exportação do
+     CRM ligada ao TOTVS pelo CNPJ: cadastrado, comprou em 2026, mês da 1ª compra, valor);
+  3. `tracking_grava.ps1`: grava as abas TRACKING VENDAS / CLIENTES / LEADS (tabelas do Excel) e monta a TRACKING com 15
+     dinâmicas e 28 segmentações (cada bloco tem as suas; elas filtram todas as dinâmicas do bloco).
+- Blocos: vendas (região/UF, segmento, família por segmento, vendedor com peso, mês a mês, últimas 10 semanas, top 50
+  clientes, pedidos por mês), carteira (vendedor × status, segmento × status, aderência × status, movimento 2025→2026) e
+  leads (por vendedor: compraram em 2026 e R$; conversão por mês da 1ª compra; segmento × status).
+- Conferido: período comparável 2025 R$ 674.773.755 e 2026 R$ 785.084.798 (igual à base); carteira 40.338 clientes; leads
+  14.841; nenhuma outra aba mudou; nomes novos só das segmentações; macro do duplo clique 390/390. MAPA trocado (64 MB).
+- Armadilhas do Excel pelo COM (anotadas no CLAUDE.md): nome do valor na dinâmica não pode ser igual ao nome do campo
+  ("Pedidos" × PEDIDOS); campo de valor só tem `NumberFormat`, que aqui é lido em português; filtro de página precisa de
+  2 linhas livres acima da dinâmica; `RowGrand` é a coluna de total e `ColumnGrand` a linha de total.
+- Pendente (para os ajustes com o usuário): vendedor pela carteira de hoje (não a de cada mês); lead sem CNPJ não liga ao
+  TOTVS; ligações e comentários do CRM ainda não entram no TRACKING (estão na "evolução 2026", só a partir de dezembro).
