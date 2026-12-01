@@ -379,6 +379,10 @@ Armadilhas reais já vistas:
 - **Contatos dentro do MAPA** (23/11; `contatos_mapa.py` → `grava_contatos.ps1`): Alessandra Dayan VF P:AD (5 cargos × Nome/
   LinkedIn/Cargo, cabeçalho do usuário em P7:AD8, filtro mantido) e AB:AP nas ESTACIONAMENTO/POSTOS FINAL (cabeçalho copiado
   da VF para AB5:AP6). Sem arquivo e sem aba novos (pedido do usuário).
+- **Aba "evolução 2026"** (01/12; `organograma/evolucao_2026.py` + `evolucao_crm.py` → `evolucao_monta.py` → `evolucao_grava.ps1`):
+  por pessoa e mês, clientes por status (no/fora do segmento, aderência pela exportação da carteira do CRM), vendas faturadas e
+  pedidos (Pedidos emitidos, pela carteira do cliente: a nota sai no nome do diretor), leads, ligações e comentários (CRM, só
+  foto do mês corrente: o CRM não guarda histórico; rodar todo mês). O CRM abre logado no Chrome do usuário (Claude in Chrome).
 - mexeu nas TOP 50: rodar `org_dados` → `org_impressao` → `org_detalhe.py` → `org_detalhe.ps1` (a CONFIG DETALHE guarda a
   linha do cabeçalho) e o teste da macro.
 
