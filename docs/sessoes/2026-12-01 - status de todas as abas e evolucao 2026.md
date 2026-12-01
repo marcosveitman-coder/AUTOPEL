@@ -101,3 +101,5 @@
   do OneDrive.
 - Roteiro de atualização: `avulsos/tracking/LEIA-ME.md`.
 - Conferido: 17 dinâmicas e 33 segmentações; totais iguais (674,8 mi × 785,1 mi); nenhuma outra aba mudou; macro 390/390.
+- **Troca do MAPA pendente:** na hora de trocar, o arquivo estava aberto (acesso negado). A cópia pronta fica no rascunho;
+  trocar quando o usuário fechar o MAPA (conferindo antes que ele não mudou desde a cópia).
