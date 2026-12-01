@@ -14,9 +14,10 @@ function Aba($wb, $nome, $depois) {
     $s = $wb.Worksheets.Add([Type]::Missing, $ref); $s.Name = $nome; return $s
 }
 
-function GravaBase($ws, $arq, $numCols, $tabela) {
+function GravaBase($ws, $arq, $numCols, $tabela, $textCols = @()) {
     $linhas = [IO.File]::ReadAllLines($arq, (New-Object Text.UTF8Encoding $false))
     $cab = $linhas[0].Split("`t"); $nc = $cab.Count; $n = $linhas.Count
+    foreach ($j in $textCols) { $ws.Columns.Item($j + 1).NumberFormat = "@" }   # código e CNPJ como texto (zero à esquerda)
     $bloco = 20000
     for ($ini = 0; $ini -lt $n; $ini += $bloco) {
         $fim = [Math]::Min($ini + $bloco, $n); $m = New-Object 'object[,]' ($fim - $ini), $nc
@@ -47,10 +48,12 @@ try {
     $wsV = Aba $wb "TRACKING VENDAS" "TRACKING"
     $wsC = Aba $wb "TRACKING CLIENTES" "TRACKING VENDAS"
     $wsL = Aba $wb "TRACKING LEADS" "TRACKING CLIENTES"
-    foreach ($s in @($wsV, $wsC, $wsL)) { foreach ($lo in @($s.ListObjects)) { $lo.Delete() } }
-    $nV = GravaBase $wsV (Join-Path $Pasta "vendas.tsv") @(0, 1, 19, 20) "tbTrkVendas"
-    $nC = GravaBase $wsC (Join-Path $Pasta "clientes.tsv") @(12, 13, 14, 17) "tbTrkClientes"
-    $nL = GravaBase $wsL (Join-Path $Pasta "leads.tsv") @(13, 15) "tbTrkLeads"
+    $wsR = Aba $wb "TRACKING CRM" "TRACKING LEADS"
+    foreach ($s in @($wsV, $wsC, $wsL, $wsR)) { foreach ($lo in @($s.ListObjects)) { $lo.Delete() } }
+    $nV = GravaBase $wsV (Join-Path $Pasta "vendas.tsv") @(0, 1, 19, 20) "tbTrkVendas" @(2, 6)
+    $nC = GravaBase $wsC (Join-Path $Pasta "clientes.tsv") @(12, 13, 14, 17) "tbTrkClientes" @(0, 2)
+    $nL = GravaBase $wsL (Join-Path $Pasta "leads.tsv") @(14, 16) "tbTrkLeads" @(1, 2, 11, 13)
+    $nR = GravaBase $wsR (Join-Path $Pasta "crm.tsv") @(4, 5, 6, 7) "tbTrkCRM" @(0)
     $mil = $xl.International(4)
     $fmtRL = "R$ #" + $mil + "##0"
     $fmtR = $fmtRL; $fmtN = "#" + $mil + "##0"; $fmtP = "0" + $xl.International(3) + "0%"
@@ -67,6 +70,7 @@ try {
     $pcV = $wb.PivotCaches().Create(1, "tbTrkVendas")
     $pcC = $wb.PivotCaches().Create(1, "tbTrkClientes")
     $pcL = $wb.PivotCaches().Create(1, "tbTrkLeads")
+    $pcR = $wb.PivotCaches().Create(1, "tbTrkCRM")
 
     $script:pivots = @{}
     function NovaPivot($pc, $col, $lin, $nome, $titulo) {
@@ -111,6 +115,10 @@ try {
     [void](Valor $p "VALOR (R$)" "R$   " $fmtR); VarAno $p "Var. % ano  "
     $d = $p.AddDataField($p.PivotFields("VALOR (R$)"), "Peso no total", -4157); $d.Calculation = 8; $d.NumberFormat = $fmtP
     $c += 15
+    $p = NovaPivot $pcV $c $L "TRK_VendNota" "4b. VENDEDOR DA NOTA (quem consta na nota fiscal) – 2026 x 2025"
+    Pagina $p "PERÍODO COMPARÁVEL" "SIM"; [void](Linha $p "VENDEDOR DA NOTA" 1); [void](Coluna $p "ANO")
+    [void](Valor $p "VALOR (R$)" "R$ nota" $fmtR); VarAno $p "Var. % ano nota"
+    $c += 11
     $p = NovaPivot $pcV $c $L "TRK_Mes" "5. EVOLUÇÃO MÊS A MÊS – 2026 x 2025"
     [void](Linha $p "MÊS/ANO" 1); [void](Coluna $p "ANO")
     [void](Valor $p "VALOR (R$)" "R$    " $fmtR); VarAno $p "Var. % ano   "
@@ -156,6 +164,11 @@ try {
     $c += 5
     $p = NovaPivot $pcL $c $L "TRK_LeadsSeg" "15. LEADS POR SEGMENTO E STATUS NO TOTVS"
     [void](Linha $p "SEGMENTO DO LEAD" 1); [void](Coluna $p "STATUS CLIENTE"); [void](Valor $p "LEADS" "Nº leads " $fmtN)
+    $fimL = $c + 10
+    $c = $fimL + 3
+    $p = NovaPivot $pcR $c $L "TRK_CRM" "16. LIGAÇÕES E COMENTÁRIOS NO CRM – por vendedor e mês (histórico desde dez/2026)"
+    [void](Linha $p "SUPERVISOR" 1); [void](Linha $p "VENDEDOR" 2); [void](Coluna $p "MÊS/ANO")
+    [void](Valor $p "LIGAÇÕES" "Nº ligações" $fmtN); [void](Valor $p "COMENTÁRIOS (OBSERVAÇÕES)" "Nº comentários" $fmtN)
 
     foreach ($pt in $script:pivots.Values) {
         $pt.ErrorString = ""; $pt.DisplayErrorString = $true; $pt.NullString = ""
@@ -173,14 +186,15 @@ try {
         $sl = $sc.Slicers.Add($wsD, [Type]::Missing, ("Seg_TRK_" + ($titulo -replace '[^A-Za-z0-9]', '') + "_s"), $titulo, $wsD.Cells.Item(5, 1).Top, $x.Value, 118, 128)
         $x.Value += 122
     }
-    $ptsV = @("TRK_Regiao", "TRK_Segmento", "TRK_Familia", "TRK_Vendedor", "TRK_Mes", "TRK_Semanas", "TRK_Clientes", "TRK_Pedidos")
+    $ptsV = @("TRK_Regiao", "TRK_Segmento", "TRK_Familia", "TRK_Vendedor", "TRK_VendNota", "TRK_Mes", "TRK_Semanas", "TRK_Clientes", "TRK_Pedidos")
     $ptsC = @("TRK_CliStatus", "TRK_CliSegmento", "TRK_CliAder", "TRK_CliMov")
     $ptsL = @("TRK_Leads", "TRK_LeadsMes", "TRK_LeadsSeg")
+    $ptsR = @("TRK_CRM")
     $x = $wsD.Cells.Item(5, 1).Left
     foreach ($par in @(@("SEGMENTO", "Segmento (vendas)"), @("SUPERVISOR", "Supervisor (vendas)"), @("VENDEDOR (CARTEIRA)", "Vendedor (vendas)"),
                        @("REGIÃO", "Região (vendas)"), @("UF", "UF (vendas)"), @("FAMÍLIA", "Família (vendas)"), @("STATUS CLIENTE", "Status (vendas)"),
                        @("ADERÊNCIA", "Aderência (vendas)"), @("MOVIMENTO 2025→2026", "Movimento (vendas)"), @("VEIO DE LEAD CRM", "Lead CRM (vendas)"),
-                       @("NO ORGANOGRAMA", "Organograma (vendas)"))) { Segmenta $pcV $ptsV $par[0] 0 $par[1] ([ref]$x) }
+                       @("NO ORGANOGRAMA", "Organograma (vendas)"), @("VENDEDOR DA NOTA", "Vendedor da nota (vendas)"))) { Segmenta $pcV $ptsV $par[0] 0 $par[1] ([ref]$x) }
     $x = $wsD.Cells.Item(5, $fimV + 3).Left
     foreach ($par in @(@("SEGMENTO", "Segmento (clientes)"), @("SUPERVISOR", "Supervisor (clientes)"), @("VENDEDOR (CARTEIRA)", "Vendedor (clientes)"),
                        @("REGIÃO", "Região (clientes)"), @("UF", "UF (clientes)"), @("STATUS CLIENTE", "Status (clientes)"), @("ADERÊNCIA", "Aderência (clientes)"),
@@ -188,10 +202,12 @@ try {
         Segmenta $pcC $ptsC $par[0] 0 $par[1] ([ref]$x) }
     $x = $wsD.Cells.Item(5, $fimC + 3).Left
     foreach ($par in @(@("VENDEDOR (CRM)", "Vendedor (leads)"), @("SUPERVISOR", "Supervisor (leads)"), @("SEGMENTO DO LEAD", "Segmento (leads)"),
-                       @("ORIGEM", "Origem (leads)"), @("UF", "UF (leads)"), @("CADASTRADO NO TOTVS", "Cadastrado (leads)"), @("NO ORGANOGRAMA", "Organograma (leads)"))) {
+                       @("ORIGEM", "Origem (leads)"), @("UF", "UF (leads)"), @("CADASTRADO NO TOTVS", "Cadastrado (leads)"), @("COMO LIGOU AO TOTVS", "Como ligou (leads)"), @("NO ORGANOGRAMA", "Organograma (leads)"))) {
         Segmenta $pcL $ptsL $par[0] 0 $par[1] ([ref]$x) }
+    $x = $wsD.Cells.Item(5, $fimL + 3).Left
+    foreach ($par in @(@("SUPERVISOR", "Supervisor (CRM)"), @("VENDEDOR", "Vendedor (CRM)"), @("MÊS/ANO", "Mês (CRM)"))) { Segmenta $pcR $ptsR $par[0] 0 $par[1] ([ref]$x) }
     # títulos dos blocos
-    foreach ($b in @(@(1, "VENDAS (base: TRACKING VENDAS)"), @(($fimV + 3), "CARTEIRA DE CLIENTES (base: TRACKING CLIENTES)"), @(($fimC + 3), "LEADS DO CRM (base: TRACKING LEADS)"))) {
+    foreach ($b in @(@(1, "VENDAS (base: TRACKING VENDAS)"), @(($fimV + 3), "CARTEIRA DE CLIENTES (base: TRACKING CLIENTES)"), @(($fimC + 3), "LEADS DO CRM (base: TRACKING LEADS)"), @(($fimL + 3), "ATIVIDADE NO CRM (base: TRACKING CRM)"))) {
         $cel = $wsD.Range($wsD.Cells.Item(4, $b[0]), $wsD.Cells.Item(4, $b[0] + 7)); $cel.Merge(); $cel.Value2 = $b[1]; $cel.Font.Bold = $true; $cel.Font.Size = 12; $cel.Font.Color = 16777215; $cel.Interior.Color = 7884319
     }
     $wsD.Activate(); $xl.ActiveWindow.FreezePanes = $false; [void]$wsD.Range("A16").Select(); $xl.ActiveWindow.FreezePanes = $true
@@ -199,7 +215,7 @@ try {
     $ativa.Activate()
     $xl.Calculation = -4105
     $wb.Save()
-    "bases: vendas $nV, clientes $nC, leads $nL | dinâmicas $($script:pivots.Count) | segmentações $($wb.SlicerCaches.Count)"
+    "bases: vendas $nV, clientes $nC, leads $nL, crm $nR | dinâmicas $($script:pivots.Count) | segmentações $($wb.SlicerCaches.Count)"
 } catch { "ERRO linha $($_.InvocationInfo.ScriptLineNumber): $($_.InvocationInfo.Line.Trim()) -> $($_.Exception.Message)"; throw } finally {
     if ($wb) { $wb.Close($false) }
     $xl.Quit(); [void][Runtime.InteropServices.Marshal]::ReleaseComObject($xl)

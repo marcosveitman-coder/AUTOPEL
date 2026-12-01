@@ -58,6 +58,7 @@ lojas = C.defaultdict(list)
 for x in r:
     if len(x) < len(h) - 1: continue
     lojas[x[ix['Codigo']].strip()].append(dict(loja=x[ix['Loja']].strip(), nome=x[ix['Nome']].strip(), cnpj=dig(x[ix['CNPJ/CPF']]),
+                                               fant=x[ix['N Fantasia']].strip(),
                                                vend=x[ix['Vendedor']].strip(), uf=x[ix['Estado']].strip(),
                                                seg=seg_desc.get(x[ix['Segmento 1']].strip(), '')))
 # ---- organograma: nome TOTVS -> pessoa e supervisor
@@ -108,6 +109,14 @@ if os.path.exists('crm_vendedores.tsv'):
     for l in open('crm_vendedores.tsv', encoding='utf-8'):
         c = l.rstrip('\n').split('\t')
         if len(c) >= 2: CRMCOD[N(c[1])] = c[0]
+SUFX = r'\b(LTDA|ME|EPP|EIRELI|S A|SA|SS|LIMITADA|MEI|CIA)\b'
+nucleo = lambda t: re.sub(r'\s+', ' ', re.sub(SUFX, ' ', N(t))).strip()
+por_nome = C.defaultdict(set)  # (núcleo do nome, UF) -> códigos de cliente (razão social e nome fantasia)
+for cod, ls in lojas.items():
+    for l in ls:
+        for t in (l['nome'], l['fant']):
+            nn = nucleo(t)
+            if nn: por_nome[(nn, l['uf'])].add(cod)
 leads = []
 for x in rows[1:]:
     cn = dig(x[hl.index('CNPJ')])
@@ -116,7 +125,17 @@ for x in rows[1:]:
     vc = CRMCOD.get(N(v), v)
     vn = vend_nome.get(vc, v)
     pe = pessoa.get(N(vn))
-    leads.append(dict(lead=str(x[hl.index('Lead')] or '').strip(), cnpj=cn, cod=cod, vend=pe[0] if pe else (vn or 'SEM VENDEDOR'),
+    como = 'CNPJ' if cod else ''
+    if not cod:  # sem CNPJ (ou CNPJ fora do cadastro): nome igual ao razão social ou fantasia, mesma UF, um só código
+        bruto = N(x[hl.index('Lead')])
+        nn = nucleo(bruto); uf = str(x[hl.index('Estado')] or '').strip()
+        # nome genérico ("ARCO IRIS", "CASA GRANDE") pega outra empresa: só com razão social completa ou 3+ palavras
+        razao = re.search(SUFX, bruto) is not None
+        if nn and uf and (razao or len(nn.split()) >= 3):
+            cands = por_nome.get((nn, uf), set())
+            if len(cands) == 1: cod = next(iter(cands)); como = 'NOME + UF (conferir)'
+    if re.fullmatch(r'\d{6}', vn or ''): vn = f'CÓDIGO {vn} (sem nome no TOTVS/CRM)'
+    leads.append(dict(lead=str(x[hl.index('Lead')] or '').strip(), cnpj=cn, cod=cod, como=como or 'NÃO LIGOU', vend=pe[0] if pe else (vn or 'SEM VENDEDOR'),
                       sup=pe[1] if pe else '', org='SIM' if pe else 'NÃO', seg=str(x[hl.index('Segmento')] or 'SEM SEGMENTO').strip(),
                       uf=str(x[hl.index('Estado')] or '').strip(), origem=str(x[hl.index('Origem')] or '').strip()))
     if cod: cli[cod]['lead'] = 'SIM'
@@ -128,7 +147,7 @@ def comparavel(a, m):
 
 v25, v26, prim26 = C.Counter(), C.Counter(), {}
 ped_chave = C.defaultdict(set)
-for (a, m, s, cod, fam), (v, peds) in agg.items():
+for (a, m, s, cod, fam), (v, peds, vns) in agg.items():
     if comparavel(a, m):
         (v26 if a == 2026 else v25)[cod] += v
     if a == 2026 and v > 0: prim26[cod] = min(prim26.get(cod, 99), m)
@@ -149,22 +168,23 @@ fmt = lambda v: f'{v:.2f}'
 with open(os.path.join(OUT, 'vendas.tsv'), 'w', encoding='utf-8') as f:
     f.write('\t'.join(['ANO', 'MÊS', 'MÊS/ANO', 'PERÍODO COMPARÁVEL', 'SEMANA 2026', 'ÚLTIMAS 10 SEMANAS', 'CÓD. CLIENTE', 'CLIENTE',
                        'SEGMENTO', 'REGIÃO', 'UF', 'FAMÍLIA', 'VENDEDOR (CARTEIRA)', 'SUPERVISOR', 'NO ORGANOGRAMA', 'STATUS CLIENTE',
-                       'ADERÊNCIA', 'MOVIMENTO 2025→2026', 'VEIO DE LEAD CRM', 'VALOR (R$)', 'PEDIDOS']) + '\n')
+                       'ADERÊNCIA', 'MOVIMENTO 2025→2026', 'VEIO DE LEAD CRM', 'VALOR (R$)', 'PEDIDOS', 'VENDEDOR DA NOTA']) + '\n')
     # pedidos: na família de maior valor do cliente naquela semana/mês
     maior = {}
-    for (a, m, s, cod, fam), (v, peds) in agg.items():
+    for (a, m, s, cod, fam), (v, peds, vns) in agg.items():
         k = (a, m, s, cod)
         if k not in maior or v > agg[maior[k]][0]: maior[k] = (a, m, s, cod, fam)
     escolhidos = set(maior.values())
     n = 0
-    for k, (v, peds) in agg.items():
+    for k, (v, peds, vns) in agg.items():
         a, m, s, cod, fam = k
+        vnota = (max(vns.items(), key=lambda z: z[1])[0] if vns else '') or 'SEM VENDEDOR'
         c = cli.get(cod) or dict(nome='(sem cadastro)', seg='SEM SEGMENTO', reg='EXTERIOR/SEM UF', uf='', vend='SEM CADASTRO', sup='',
                                  org='NÃO', st='A TRABALHAR', ader='SEM SEGMENTO DEFINIDO', mov='', lead='NÃO')
         npd = len(ped_chave[(a, m, s, cod)]) if k in escolhidos else 0
         f.write('\t'.join([str(a), str(m), f'{m:02d}-{MESES[m - 1]}', 'SIM' if comparavel(a, m) else 'NÃO',
                            rot_sem(s) if s else '', 'SIM' if s in ult10 else 'NÃO', cod, f"{c['nome']} ({cod})", c['seg'], c['reg'],
-                           c['uf'], fam, c['vend'], c['sup'], c['org'], c['st'], c['ader'], c['mov'], c['lead'], fmt(v), str(npd)]) + '\n')
+                           c['uf'], fam, c['vend'], c['sup'], c['org'], c['st'], c['ader'], c['mov'], c['lead'], fmt(v), str(npd), vnota]) + '\n')
         n += 1
 with open(os.path.join(OUT, 'clientes.tsv'), 'w', encoding='utf-8') as f:
     f.write('\t'.join(['CÓD. CLIENTE', 'CLIENTE', 'CNPJ (RAIZ)', 'SEGMENTO', 'REGIÃO', 'UF', 'VENDEDOR (CARTEIRA)', 'SUPERVISOR',
@@ -176,14 +196,30 @@ with open(os.path.join(OUT, 'clientes.tsv'), 'w', encoding='utf-8') as f:
                            fmt(c['v25']), fmt(c['v26']), c['mov'], c['lead'], '1']) + '\n')
 with open(os.path.join(OUT, 'leads.tsv'), 'w', encoding='utf-8') as f:
     f.write('\t'.join(['LEAD', 'CNPJ', 'VENDEDOR (CRM)', 'SUPERVISOR', 'NO ORGANOGRAMA', 'SEGMENTO DO LEAD', 'UF', 'REGIÃO', 'ORIGEM',
-                       'CADASTRADO NO TOTVS', 'CÓD. CLIENTE', 'COMPROU EM 2026', 'MÊS DA 1ª COMPRA 2026', 'VENDA 2026 (PERÍODO)',
-                       'STATUS CLIENTE', 'LEADS']) + '\n')
+                       'CADASTRADO NO TOTVS', 'COMO LIGOU AO TOTVS', 'CÓD. CLIENTE', 'COMPROU EM 2026', 'MÊS DA 1ª COMPRA 2026',
+                       'VENDA 2026 (PERÍODO)', 'STATUS CLIENTE', 'LEADS']) + '\n')
     for l in leads:
         c = cli.get(l['cod']) if l['cod'] else None
         m1 = prim26.get(l['cod']) if l['cod'] else None
         f.write('\t'.join([l['lead'], l['cnpj'], l['vend'], l['sup'], l['org'], l['seg'], l['uf'], REGIAO.get(l['uf'], ''), l['origem'],
-                           'SIM' if c else 'NÃO', l['cod'] or '', 'SIM' if m1 else 'NÃO', f'{m1:02d}-{MESES[m1 - 1]}' if m1 else '',
-                           fmt(c['v26']) if c else '0.00', c['st'] if c else 'NÃO É CLIENTE', '1']) + '\n')
+                           'SIM' if c else 'NÃO', l['como'], l['cod'] or '', 'SIM' if m1 else 'NÃO',
+                           f'{m1:02d}-{MESES[m1 - 1]}' if m1 else '', fmt(c['v26']) if c else '0.00', c['st'] if c else 'NÃO É CLIENTE',
+                           '1']) + '\n')
+# ---- CRM: ligações e comentários por vendedor e mês (histórico do evolucao_crm.py; começa em dez/2026)
+hist = json.load(open('evolucao_crm.json', encoding='utf8')) if os.path.exists('evolucao_crm.json') else {}
+ncrm = 0
+with open(os.path.join(OUT, 'crm.tsv'), 'w', encoding='utf-8') as f:
+    f.write('\t'.join(['MÊS/ANO', 'VENDEDOR', 'SUPERVISOR', 'PERFIL', 'LIGAÇÕES', 'COMENTÁRIOS (OBSERVAÇÕES)', 'LEADS NO SEGMENTO',
+                       'LEADS FORA DO SEGMENTO']) + '\n')
+    for mm, porp in sorted(hist.items()):
+        a, m = int(mm[:4]), int(mm[5:7])
+        for p in EQ:
+            if DV.get(p['id'], {}).get('escopo') != 'VEND': continue
+            d = porp.get(p['id'], {})
+            f.write('\t'.join([f'{m:02d}-{MESES[m - 1]}/{a}', p['nome'], nome_p.get(p['sup'], ''), p['perfil'], str(d.get('LIGACOES', 0)),
+                               str(d.get('OBS', 0)), str(d.get('LEADS NO', 0)), str(d.get('LEADS FORA', 0))]) + '\n')
+            ncrm += 1
+print('crm', ncrm, 'linhas, meses', sorted(hist), '| leads ligados ao TOTVS', C.Counter(l['como'] for l in leads))
 print('vendas', n, '| clientes', len(cli), '| leads', len(leads), '| dados até', ATE, '| últimas 10 semanas', sorted(ult10))
 print('movimento', C.Counter(c['mov'] for c in cli.values()))
 print('total 2026 período', round(sum(v26.values())), '| 2025 período', round(sum(v25.values())))

@@ -83,3 +83,21 @@
   2 linhas livres acima da dinâmica; `RowGrand` é a coluna de total e `ColumnGrand` a linha de total.
 - Pendente (para os ajustes com o usuário): vendedor pela carteira de hoje (não a de cada mês); lead sem CNPJ não liga ao
   TOTVS; ligações e comentários do CRM ainda não entram no TRACKING (estão na "evolução 2026", só a partir de dezembro).
+
+## 6. Pendências do TRACKING resolvidas ("resolva tudo")
+- **Vendedor da nota:** `vendas_base.py` guarda o NOME_VENDEDOR de cada nota; a base de vendas ganhou a coluna VENDEDOR DA NOTA
+  (o de maior valor no mês/semana), com dinâmica "4b" e segmentação própria. O vendedor da carteira continua sendo o de hoje
+  (o TOTVS não guarda a carteira de cada mês): as duas visões ficam lado a lado.
+- **Leads sem CNPJ:** ligados pelo nome igual ao razão social ou fantasia do cadastro, mesma UF, um só código, e só com razão
+  completa (LTDA/ME/EPP…) ou 3+ palavras — nomes genéricos ("ARCO IRIS", "CASA GRANDE") pegavam outra empresa. +51 leads,
+  marcados "NOME + UF (conferir)" (coluna COMO LIGOU AO TOTVS, com segmentação). Total ligado: 1.362 de 14.841.
+- **Ligações e comentários do CRM no TRACKING:** aba nova TRACKING CRM (histórico mensal do `evolucao_crm.json`) e bloco 16
+  com segmentações. Dezembro atualizado (66 ligações e 62 comentários); a "evolução 2026" também.
+- **Códigos sem zero à esquerda:** o Excel convertia "000129" em 129 e "01-JAN" em data; agora código, CNPJ e meses vão como
+  texto (`textCols` no `tracking_grava.ps1`).
+- **Vendedor do lead só com código** (ex.: 3.335 leads num código que não existe no CRM nem no TOTVS): aparece como
+  "CÓDIGO xxxxxx (sem nome no TOTVS/CRM)".
+- **Aba TRACKING antiga do usuário:** não existe em nenhum arquivo local recente; se teve conteúdo, só no histórico de versões
+  do OneDrive.
+- Roteiro de atualização: `avulsos/tracking/LEIA-ME.md`.
+- Conferido: 17 dinâmicas e 33 segmentações; totais iguais (674,8 mi × 785,1 mi); nenhuma outra aba mudou; macro 390/390.
