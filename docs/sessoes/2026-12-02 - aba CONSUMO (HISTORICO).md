@@ -28,3 +28,19 @@ ETIQUETAS e TAG, com drill down para as micro famílias (DESC_FAMILIA, coluna AC
 - Valor de dinâmica com nome igual ao campo ("Quantidade" × QUANTIDADE) dá erro 0x800A03EC (mesma armadilha do TRACKING).
 - Comparar ano contra ano sempre pelo dia, não pelo mês, quando o último mês está incompleto.
 - O SEGMENTO é o do faturamento (da nota), que o CLAUDE.md já aponta como pouco confiável sozinho.
+
+## 2º pedido (02/12): cliente, porte e média mês
+- **Cliente** como último nível de drill down nas 4 dinâmicas (1: segmento › macro › micro › cliente; 2: macro › micro › cliente;
+  3: segmento › porte › cliente × macro; 4: ano › mês › cliente). Abrem fechadas antes do cliente.
+- **Porte do cliente** = curva ABC dentro do segmento pelo valor total comprado em 2025 + 2026 (todos os produtos, não só as 3
+  famílias): A = primeiros 80% do valor, B = 15% seguintes, C = 5% finais. Segmentação nova "Porte do cliente".
+- **Média mês** = quantidade ÷ meses com dados (2025: 12; 2026: 10,59 = 1º/jan a 18/11). A variação % das dinâmicas passou a
+  comparar as médias mês (2025 inteiro × 2026 até hoje). A segmentação "Período comparável" abre limpa; com SIM, a média de 2025
+  fica subestimada (aviso na A3).
+- **Tabela 0 (pronta, não segue as segmentações)**: segmento × porte × macro, com nº de clientes e média mensal **por cliente**
+  em 2025 e 2026 e a variação. A dinâmica comum não conta clientes distintos (precisaria do modelo de dados), por isso ela sai
+  calculada no `consumo_base.py` (`medias.tsv`). 24 segmentos, 94 linhas. As dinâmicas começam na linha 126.
+- Base: 77.514 linhas (antes 18.453). Conferido: totais = base (2026 BOBINAS 89,8 mi; média mês 8,48 mi × 7,98 mi = +6,3%),
+  nenhuma outra aba mudou, macro 390/390. O MAPA tinha sido salvo pelo usuário às 11h15 só com as dinâmicas da CONSUMO abertas.
+- Lição: no PowerShell, `$m[$i + 1, $j]` vira lista de índices; usar `$m[($i + 1), $j]`. Legenda de valor igual ao nome do
+  campo sem diferenciar maiúsculas ("Média mês" × "MÉDIA MÊS") também dá erro.

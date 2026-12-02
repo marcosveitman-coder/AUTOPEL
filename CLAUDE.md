@@ -390,6 +390,8 @@ Armadilhas reais já vistas:
 - **Aba CONSUMO (HISTORICO)** (02/12; `avulsos/tracking/consumo_base.py` → `consumo_grava.ps1 -Ate DD/MM/AAAA`): quantidade (QUANT)
   por segmento › macro (BOBINAS/ETIQUETAS/TAG pelo começo da DESC_FAMILIA) › micro família, dos 4 arquivos "faturamento 2025/2026",
   com base na aba CONSUMO (BASE). Período comparável **pelo dia** (1º/jan até a última data de 2026). Quantidade na unidade de venda.
+  Cliente como último nível, porte = curva ABC do valor no segmento (80/15/5), média mês (2025 ÷ 12, 2026 ÷ meses até a data) e
+  tabela pronta de média por cliente (`medias.tsv`: a dinâmica não conta clientes distintos).
 - **Antes de gravar no MAPA, compará-lo com a última cópia gravada** (01/12 ele voltou sozinho à versão da manhã às 18:33).
 - mexeu nas TOP 50: rodar `org_dados` → `org_impressao` → `org_detalhe.py` → `org_detalhe.ps1` (a CONFIG DETALHE guarda a
   linha do cabeçalho) e o teste da macro.
