@@ -3,6 +3,7 @@
 # (drill down com +/-), mais as segmentações. Pelo Excel (COM), numa CÓPIA. Refaz se já existir. A aba do usuário é limpa.
 # 2º pedido (02/12): cliente como último nível de todas as dinâmicas, porte do cliente (curva ABC no segmento), média mês de
 # 2025 e 2026 e a tabela pronta de média mensal por cliente (segmento × porte × macro), que vem do consumo_base.py.
+# 4º pedido (02/12): nível EMPRESA (raiz do CNPJ) antes do CLIENTE, juntando os códigos da mesma empresa; porte e médias por empresa.
 # Uso: powershell -File consumo_grava.ps1 -Arquivo "<copia.xlsm>" -Tsv "<base.tsv>" -Medias "<medias.tsv>" -Ate "DD/MM/AAAA"
 param([Parameter(Mandatory = $true)][string]$Arquivo, [Parameter(Mandatory = $true)][string]$Tsv, [Parameter(Mandatory = $true)][string]$Medias, [string]$Ate = "")
 $ErrorActionPreference = "Stop"
@@ -24,8 +25,8 @@ try {
     # ---- base
     $linhas = [IO.File]::ReadAllLines($Tsv, (New-Object Text.UTF8Encoding $false))
     $nc = $linhas[0].Split("`t").Count; $n = $linhas.Count
-    foreach ($j in @(2, 6, 9)) { $wsB.Columns.Item($j + 1).NumberFormat = "@" }   # MÊS/ANO, UF e CLIENTE como texto
-    $num = @(0, 1, 10, 11, 12, 13)
+    foreach ($j in @(2, 6, 9, 10)) { $wsB.Columns.Item($j + 1).NumberFormat = "@" }   # MÊS/ANO, UF, EMPRESA e CLIENTE como texto
+    $num = @(0, 1, 11, 12, 13, 14)
     $m = New-Object 'object[,]' $n, $nc
     for ($i = 0; $i -lt $n; $i++) {
         $c = $linhas[$i].Split("`t")
@@ -47,8 +48,8 @@ try {
     $wsD.Range("A1").Value2 = "CONSUMO (HISTÓRICO) – quantidade por segmento e família de produto (2025 e 2026)"
     $wsD.Range("A1").Font.Size = 16; $wsD.Range("A1").Font.Bold = $true
     $wsD.Range("A2").Value2 = "Fonte: faturamento 2025 (jan_jun e jul_dez) e 2026 (jan_jul e ago_ontem) do TOTVS, colunas DESC_FAMILIA (AC) e QUANT (R); dados até $Ate. Macro família = BOBINAS, ETIQUETAS e TAG pelo começo da DESC_FAMILIA; micro família = a própria DESC_FAMILIA."
-    $wsD.Range("A3").Value2 = "Clique no + / - para abrir segmento › macro família › micro família › cliente. Média mês = quantidade ÷ meses com dados (2025: 12; 2026: 1º/jan a $Ate); a variação % compara as médias mês, então 2025 inteiro × 2026 até hoje é justo. A quantidade está na unidade de venda de cada produto (rolo, pacote, milheiro…): compare dentro da mesma micro família. 'Período comparável' = SIM corta 2025 no mesmo dia (use para a Qtd. vendida; com ele a média mês de 2025 fica subestimada)."
-    $wsD.Range("A4").Value2 = "Porte do cliente = curva ABC dentro do segmento pelo valor total comprado em 2025 e 2026 (todos os produtos): A = clientes que fazem os primeiros 80% do valor do segmento, B = os 15% seguintes, C = os 5% finais."
+    $wsD.Range("A3").Value2 = "Clique no + / - para abrir segmento › macro família › micro família › empresa › código do cliente. Empresa = raiz do CNPJ (junta os códigos do TOTVS da mesma empresa; sem CNPJ, o próprio código). Média mês = quantidade ÷ meses com dados (2025: 12; 2026: 1º/jan a $Ate); a variação % compara as médias mês, então 2025 inteiro × 2026 até hoje é justo. A quantidade está na unidade de venda de cada produto (rolo, pacote, milheiro…): compare dentro da mesma micro família. 'Período comparável' = SIM corta 2025 no mesmo dia (use para a Qtd. vendida; com ele a média mês de 2025 fica subestimada)."
+    $wsD.Range("A4").Value2 = "Porte do cliente = curva ABC dentro do segmento pelo valor total comprado em 2025 e 2026 (todos os produtos), por empresa (todos os códigos juntos): A = empresas que fazem os primeiros 80% do valor do segmento, B = os 15% seguintes, C = os 5% finais."
     $pc = $wb.PivotCaches().Create(1, "tbConsumo")
     $fmtN = "#" + $mil + "##0"; $fmtP = "0" + $xl.International(3) + "0%"
     $script:pts = @()
@@ -66,7 +67,7 @@ try {
     # ---- 0. tabela pronta: média mensal por cliente (segmento × porte × macro)
     $lm = [IO.File]::ReadAllLines($Medias, (New-Object Text.UTF8Encoding $false))
     $T0 = 22
-    $tt = $wsD.Cells.Item($T0 - 2, 1); $tt.Value2 = "0. MÉDIA MENSAL POR CLIENTE – segmento × porte do cliente × macro família (tabela pronta: não segue as segmentações)"
+    $tt = $wsD.Cells.Item($T0 - 2, 1); $tt.Value2 = "0. MÉDIA MENSAL POR EMPRESA (CLIENTE) – segmento × porte do cliente × macro família (tabela pronta: não segue as segmentações)"
     $tt.Font.Bold = $true; $tt.Font.Size = 11; $tt.Font.Color = 7884319
     $cabM = $lm[0].Split("`t"); $ncm = $cabM.Count; $nm = $lm.Count
     $mm = New-Object 'object[,]' ($nm + 1), $ncm
@@ -95,41 +96,41 @@ try {
         if ($mm[($i + 1), 1] -eq "TODOS OS PORTES") { $x = $wsD.Range($wsD.Cells.Item($r, 1), $wsD.Cells.Item($r, $ncm)); $x.Font.Bold = $true; $x.Borders.Item(8).Weight = 2 }
         else { $wsD.Cells.Item($r, 1).Font.Color = 10921638 }
     }
-    $wsD.Cells.Item($T0 + $nm + 1, 1).Value2 = "Clientes = códigos de cliente que compraram a família no ano. Média mês por cliente = quantidade do ano ÷ meses com dados ÷ clientes. Var. % = média 2026 × média 2025."
+    $wsD.Cells.Item($T0 + $nm + 1, 1).Value2 = "Empresas = empresas (raiz do CNPJ, com todos os seus códigos) que compraram a família no ano. Média mês por empresa = quantidade do ano ÷ meses com dados ÷ empresas. Var. % = média 2026 × média 2025."
     $wsD.Cells.Item($T0 + $nm + 1, 1).Font.Italic = $false; $wsD.Cells.Item($T0 + $nm + 1, 1).Font.Size = 10
     $L = $T0 + $nm + 9
     $script:prox = 1
     # 1. principal: segmento > macro > micro, por ano
-    $p = Nova $script:prox $L "CONS_Segmento" "1. CONSUMO POR SEGMENTO › MACRO FAMÍLIA › MICRO FAMÍLIA › CLIENTE (clique no +/- para abrir)"
+    $p = Nova $script:prox $L "CONS_Segmento" "1. CONSUMO POR SEGMENTO › MACRO FAMÍLIA › MICRO FAMÍLIA › EMPRESA › CLIENTE (clique no +/- para abrir)"
     $p.RowAxisLayout(2)   # estrutura de tópicos: cada nível numa coluna, com +/-
-    [void](Campo $p "SEGMENTO" 1 1); [void](Campo $p "MACRO FAMÍLIA" 1 2); [void](Campo $p "MICRO FAMÍLIA" 1 3); [void](Campo $p "CLIENTE" 1 4); [void](Campo $p "ANO" 2 0)
+    [void](Campo $p "SEGMENTO" 1 1); [void](Campo $p "MACRO FAMÍLIA" 1 2); [void](Campo $p "MICRO FAMÍLIA" 1 3); [void](Campo $p "EMPRESA" 1 4); [void](Campo $p "CLIENTE" 1 5); [void](Campo $p "ANO" 2 0)
     [void](Qtd $p "Qtd. vendida"); [void](Med $p "Qtd. média mês"); [void](VarMed $p "Var. % média mês 2026 x 2025")
     $p.RowGrand = $false
-    Fecha $p "MICRO FAMÍLIA"; Fecha $p "MACRO FAMÍLIA"   # abre fechado na macro família
+    Fecha $p "EMPRESA"; Fecha $p "MICRO FAMÍLIA"; Fecha $p "MACRO FAMÍLIA"   # abre fechado na macro família
     $script:prox = $p.TableRange2.Column + $p.TableRange2.Columns.Count + 1
     # 2. consumo geral por família (sem segmento)
-    $p = Nova $script:prox $L "CONS_Familia" "2. CONSUMO GERAL › MACRO FAMÍLIA › MICRO FAMÍLIA › CLIENTE"
+    $p = Nova $script:prox $L "CONS_Familia" "2. CONSUMO GERAL › MACRO FAMÍLIA › MICRO FAMÍLIA › EMPRESA › CLIENTE"
     $p.RowAxisLayout(2)
-    [void](Campo $p "MACRO FAMÍLIA" 1 1); [void](Campo $p "MICRO FAMÍLIA" 1 2); [void](Campo $p "CLIENTE" 1 3); [void](Campo $p "ANO" 2 0)
+    [void](Campo $p "MACRO FAMÍLIA" 1 1); [void](Campo $p "MICRO FAMÍLIA" 1 2); [void](Campo $p "EMPRESA" 1 3); [void](Campo $p "CLIENTE" 1 4); [void](Campo $p "ANO" 2 0)
     [void](Qtd $p "Qtd. vendida "); [void](Med $p "Qtd. média mês "); [void](VarMed $p "Var. % média mês 2026 x 2025 ")
     $p.RowGrand = $false
-    Fecha $p "MICRO FAMÍLIA"
+    Fecha $p "EMPRESA"; Fecha $p "MICRO FAMÍLIA"
     $script:prox = $p.TableRange2.Column + $p.TableRange2.Columns.Count + 1
     # 3. matriz segmento x macro família (participação do segmento em cada família)
-    $p = Nova $script:prox $L "CONS_Matriz" "3. SEGMENTO › PORTE DO CLIENTE › CLIENTE × MACRO FAMÍLIA – quantidade, média mês e % na família"
+    $p = Nova $script:prox $L "CONS_Matriz" "3. SEGMENTO › PORTE DO CLIENTE › EMPRESA › CLIENTE × MACRO FAMÍLIA – quantidade, média mês e % na família"
     $p.RowAxisLayout(2)
-    [void](Campo $p "SEGMENTO" 1 1); [void](Campo $p "PORTE DO CLIENTE" 1 2); [void](Campo $p "CLIENTE" 1 3); [void](Campo $p "MACRO FAMÍLIA" 2 0)
+    [void](Campo $p "SEGMENTO" 1 1); [void](Campo $p "PORTE DO CLIENTE" 1 2); [void](Campo $p "EMPRESA" 1 3); [void](Campo $p "CLIENTE" 1 4); [void](Campo $p "MACRO FAMÍLIA" 2 0)
     [void](Qtd $p "Qtd."); [void](Med $p "Qtd. média mês  ")
     $d = $p.AddDataField($p.PivotFields("QUANTIDADE"), "% na família", -4157); $d.Calculation = 7; $d.NumberFormat = $fmtP
-    Fecha $p "PORTE DO CLIENTE"
+    Fecha $p "EMPRESA"; Fecha $p "PORTE DO CLIENTE"
     $script:prox = $p.TableRange2.Column + $p.TableRange2.Columns.Count + 1
     # 4. mês a mês por macro família
-    $p = Nova $script:prox $L "CONS_Mes" "4. MÊS A MÊS › CLIENTE – quantidade por macro família"
+    $p = Nova $script:prox $L "CONS_Mes" "4. MÊS A MÊS › EMPRESA › CLIENTE – quantidade por macro família"
     $p.RowAxisLayout(2)
-    [void](Campo $p "ANO" 1 1); [void](Campo $p "MÊS/ANO" 1 2); [void](Campo $p "CLIENTE" 1 3); [void](Campo $p "MACRO FAMÍLIA" 2 0)
+    [void](Campo $p "ANO" 1 1); [void](Campo $p "MÊS/ANO" 1 2); [void](Campo $p "EMPRESA" 1 3); [void](Campo $p "CLIENTE" 1 4); [void](Campo $p "MACRO FAMÍLIA" 2 0)
     [void](Qtd $p "Qtd. mês")
     $p.PivotFields("ANO").Subtotals(1) = $true
-    Fecha $p "MÊS/ANO"
+    Fecha $p "EMPRESA"; Fecha $p "MÊS/ANO"
     foreach ($pt in $script:pts) { $pt.ColumnGrand = $true }
     [void]$wsD.UsedRange.Columns.AutoFit()
     foreach ($col in $wsD.UsedRange.Columns) { if ($col.ColumnWidth -gt 45) { $col.ColumnWidth = 45 } elseif ($col.ColumnWidth -lt 12) { $col.ColumnWidth = 12 } }

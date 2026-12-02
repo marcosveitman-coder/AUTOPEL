@@ -59,3 +59,11 @@ ETIQUETAS e TAG, com drill down para as micro famílias (DESC_FAMILIA, coluna AC
   (1ª versão: 489 grupos; correta: 232). Veredito: 146 mesma empresa, 77 homônimos, 7 mistos, 2 sem CNPJ; em 52 grupos da
   mesma empresa, 2+ códigos compraram. MESMA RAIZ: 61 raízes em 2+ códigos que compraram.
 - Lição: lista de raízes de CNPJ de um grupo não vai no script (repositório público): arquivo local em `dados/`.
+
+## 4º pedido (02/12): juntar os códigos da mesma empresa na CONSUMO
+- Resposta "Sim, juntar". Nível novo **EMPRESA** = raiz do CNPJ **da nota** (coluna CNPJ dos faturamentos), antes do CLIENTE nas 4
+  dinâmicas (abrem fechadas na empresa). Pela nota, e não pelo cadastro, porque há códigos reaproveitados com lojas de outras
+  empresas. Sem CNPJ de 14 dígitos (CPF), a empresa é o próprio código. Rótulo = razão social com mais valor + raiz + nº de códigos.
+- **Porte (curva ABC) e tabela 0 passaram a ser por empresa** ("Empresas 2025/2026", "Média mês por empresa").
+- 10.199 empresas; 65 com 2+ códigos que compraram as 3 famílias. Totais do período comparável iguais aos da versão anterior.
+- Conferido numa cópia: nenhuma outra aba mudou, macro 390/390.
