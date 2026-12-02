@@ -44,3 +44,18 @@ ETIQUETAS e TAG, com drill down para as micro famílias (DESC_FAMILIA, coluna AC
   nenhuma outra aba mudou, macro 390/390. O MAPA tinha sido salvo pelo usuário às 11h15 só com as dinâmicas da CONSUMO abertas.
 - Lição: no PowerShell, `$m[$i + 1, $j]` vira lista de índices; usar `$m[($i + 1), $j]`. Legenda de valor igual ao nome do
   campo sem diferenciar maiúsculas ("Média mês" × "MÉDIA MÊS") também dá erro.
+
+## 3º pedido (02/12): uma grande rede em vários códigos e clientes com o mesmo nome em códigos diferentes
+- O número na frente do cliente é o código do TOTVS (COD_CLI); a CONSUMO soma por código.
+- `tracking/consumo_codigos.py` → planilha local na pasta COMERCIAL (NOVO) (fora do git: nomes, códigos e CNPJs). Abas RESUMO,
+  rede (códigos), rede (lojas), MESMO NOME e MESMA RAIZ. As raízes do grupo ficam em `tracking/dados/grupo_carrefour.json`
+  (local; `AUTOPEL_GRUPO_CARREFOUR`).
+- **Grupo da rede**: achado pela **raiz do CNPJ** das empresas do grupo (a rede, o atacarejo, as redes compradas e o banco).
+  Palavra comum de formato no nome (atacarejo, "BIG") **não** vale: dezenas de lojas sem relação. Nome da rede só no fantasia
+  ou no grupo de vendas = outra empresa (estacionamento, quiosque em shopping, prestador). 89 códigos do grupo, 2 prováveis e
+  23 de outras empresas.
+- **Mesmo nome**: cada código entra pelo nome principal (o da CONSUMO/última nota) e pela raiz das lojas com esse nome. Há
+  **códigos reaproveitados** com lojas de outras empresas; sem isso, o nome de uma loja antiga juntava empresas diferentes
+  (1ª versão: 489 grupos; correta: 232). Veredito: 146 mesma empresa, 77 homônimos, 7 mistos, 2 sem CNPJ; em 52 grupos da
+  mesma empresa, 2+ códigos compraram. MESMA RAIZ: 61 raízes em 2+ códigos que compraram.
+- Lição: lista de raízes de CNPJ de um grupo não vai no script (repositório público): arquivo local em `dados/`.
