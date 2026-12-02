@@ -387,6 +387,9 @@ Armadilhas reais já vistas:
   28 segmentações sobre as abas TRACKING VENDAS / CLIENTES / LEADS (racional da "2024 vs 2025 (Visao Cliente)" do TRACKING
   AUTOPEL v3 + carteira por status + leads do CRM). Dinâmica pelo COM: valor com nome diferente do campo; `NumberFormat` do campo
   de valor em português; filtro de página precisa de 2 linhas livres acima; `RowGrand` = coluna de total.
+- **Aba CONSUMO (HISTORICO)** (02/12; `avulsos/tracking/consumo_base.py` → `consumo_grava.ps1 -Ate DD/MM/AAAA`): quantidade (QUANT)
+  por segmento › macro (BOBINAS/ETIQUETAS/TAG pelo começo da DESC_FAMILIA) › micro família, dos 4 arquivos "faturamento 2025/2026",
+  com base na aba CONSUMO (BASE). Período comparável **pelo dia** (1º/jan até a última data de 2026). Quantidade na unidade de venda.
 - **Antes de gravar no MAPA, compará-lo com a última cópia gravada** (01/12 ele voltou sozinho à versão da manhã às 18:33).
 - mexeu nas TOP 50: rodar `org_dados` → `org_impressao` → `org_detalhe.py` → `org_detalhe.ps1` (a CONFIG DETALHE guarda a
   linha do cabeçalho) e o teste da macro.
