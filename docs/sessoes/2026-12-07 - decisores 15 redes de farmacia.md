@@ -60,3 +60,16 @@ contato; se não tiver, buscar no LinkedIn.
   e alguém de compras: coordenador, comprador ou gestor de abastecimento.
 - Um perfil de gerente de compras apareceu na busca, mas a pessoa já tinha saído da rede (o título atual era de outra
   empresa). Ficou fora. Sempre conferir o título atual, e não só a experiência listada.
+
+## 3ª parte: busca pela conta do LinkedIn (07/12, mesmo dia)
+- O login no navegador embutido **funcionou na 3ª tentativa**. Duas coisas mudaram:
+  1. o usuário entrou pela tela de login aberta no painel;
+  2. as trocas de página foram feitas **por dentro da página** (`location.href` via JavaScript), e não pela navegação da
+     ferramenta, que derrubava a sessão.
+  O Chrome do usuário não tinha sessão do LinkedIn. O Edge não pode ser operado.
+- O LinkedIn pediu uma tela de cadastro ("qual é a sua localidade?"). Quem preencheu foi o usuário.
+- 17 buscas de pessoas (`/search/results/people/?keywords="<rede>" <cargo>`), com 10 s entre elas. O extrator fica no
+  localStorage (`__x`) e lê nome, título e o campo "Atual" de cada cartão. Usar uma palavra de cargo por busca: com OR
+  vêm muitos CEOs de outras empresas.
+- +12 pessoas, total de 75. Novo nível de confiança: "Cargo atual (busca na conta do LinkedIn)".
+- CEO em 12 de 15 redes, gerente de supply em 9 e gerente de compras em 8. A Drogaria Moderna continua sem diretoria.

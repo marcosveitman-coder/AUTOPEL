@@ -55,6 +55,7 @@ por_rede = {}
 for r in linhas:
     r['pedido'] = cargo_pedido(r['alvo'], r['cargo'])
     r['nivel'] = ('Confirmado no perfil (17/11)' if 'conferido' in r['fonte'].lower()
+                  else 'Cargo atual (busca na conta do LinkedIn)' if 'na conta' in r['fonte'].lower()
                   else 'Notícia (sem perfil achado)' if r['fonte'].startswith('notícia')
                   else 'Aproximado' if 'aproximado' in r['fonte'].lower()
                   else 'Trecho do LinkedIn (conferir)')
@@ -128,7 +129,8 @@ txt = [
     '3. Só entrou quem tem a rede no cargo atual do trecho do LinkedIn. Nome de rede genérico (Santa Lúcia, Moderna) foi conferido '
     'pela cidade/UF do perfil.',
     'Confiança: "Confirmado no perfil" = aberto e conferido em 17/11; "Trecho do LinkedIn" = cargo lido no resultado da busca, '
-    'perfil não aberto (pode estar desatualizado); "Aproximado" = cargo perto do pedido; "Notícia" = nome de matéria, sem perfil achado.',
+    'perfil não aberto (pode estar desatualizado); "Cargo atual" = campo "Atual" da busca de pessoas feita na conta do usuário '
+    '(07/12, mais confiável que o trecho público); "Aproximado" = cargo perto do pedido; "Notícia" = nome de matéria, sem perfil achado.',
     'Pontos de atenção: Drogaria Total é rede de associadas (Grupo Total) — o CEO é do grupo; o perfil do diretor comercial da d1000 '
     'traz título antigo (Pague Menos) e o texto diz d1000; o CEO da d1000 tem o perfil com o cargo antigo (Profarma).',
     'Sem ninguém de compras/supply público: Drogão Super, Farma Ponte (só o gestor de compras já no MAPA), A Nossa Drogaria, '
