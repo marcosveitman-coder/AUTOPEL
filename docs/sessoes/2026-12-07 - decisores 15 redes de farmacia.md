@@ -48,3 +48,15 @@ contato; se não tiver, buscar no LinkedIn.
 - Rede pequena/regional quase não tem diretor de supply no LinkedIn: o cargo costuma ser "gerente de compras e
   suprimentos" ou "diretor comercial". A planilha põe essas pessoas como "outro decisor" e não força o cargo.
 - O título do perfil pode estar desatualizado (pessoa que mudou de rede): marcar "conferir".
+
+## 2ª parte: aprofundar as 4 redes fracas
+- **LinkedIn pela conta do usuário não funcionou no navegador embutido**: o usuário entrou e o feed abriu, mas na página
+  seguinte o LinkedIn voltou para a tela de login. Isso aconteceu 3 vezes, e a sessão não fica salva.
+- O que funcionou foi a busca pública com mais palavras de cargo:
+  - `site:br.linkedin.com/in "<rede>" (compras OR comprador OR suprimentos OR logística OR diretor OR sócio)`;
+  - a busca "<rede>" + "CEO" em notícias (Abrafarma Talks, jornais locais e o QSA para os sócios).
+  Os créditos diários do Firecrawl acabaram no fim.
+- +12 pessoas, total de 63. CEO em 10 de 15 redes e gerente de supply em 8 de 15. As 4 redes fracas agora têm CEO ou sócio
+  e alguém de compras: coordenador, comprador ou gestor de abastecimento.
+- Um perfil de gerente de compras apareceu na busca, mas a pessoa já tinha saído da rede (o título atual era de outra
+  empresa). Ficou fora. Sempre conferir o título atual, e não só a experiência listada.

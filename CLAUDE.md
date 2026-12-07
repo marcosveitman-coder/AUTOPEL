@@ -376,6 +376,9 @@ Armadilhas reais já vistas:
   limite. Sem crédito do Firecrawl, o WebSearch com `allowed_domains: ["linkedin.com"]` também traz perfis públicos (cargo
   só pelo trecho: marcar "[aproximado]"). Navegação automática seguida derrubou a sessão 3 vezes e abriu "Verificação de segurança" (25/11): parar e deixar
   o usuário resolver; nunca contornar. Filtro da VF (drogarias): `mapa_final/filtro_vf.ps1`.
+- **Decisores de uma lista de redes** (07/12; `mapa_final/decisores_planilha.py`): RESUMO rede × cargo + DECISORES com
+  nível de confiança. Em 07/12 o login do LinkedIn **não ficou salvo** no navegador embutido (voltava ao login): usar a busca
+  pública com cargos amplos (comprador, suprimentos, logística, sócio) + "CEO da <rede>" em notícias/QSA.
 - **Contatos dentro do MAPA** (23/11; `contatos_mapa.py` → `grava_contatos.ps1`): Alessandra Dayan VF P:AD (5 cargos × Nome/
   LinkedIn/Cargo, cabeçalho do usuário em P7:AD8, filtro mantido) e AB:AP nas ESTACIONAMENTO/POSTOS FINAL (cabeçalho copiado
   da VF para AB5:AP6). Sem arquivo e sem aba novos (pedido do usuário).
