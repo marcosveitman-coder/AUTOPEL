@@ -1,0 +1,50 @@
+# 2026-12-07 — Decisores de 15 redes de farmácia
+
+## Pedido
+Uma lista de 15 redes de farmácia, com prioridades P1, P2 e P3, veio numa imagem. Para cada rede, achar os decisores:
+CEO, diretor de compras, diretor de supply, gerente de compras e gerente de supply. Primeiro olhar se o MAPA já tem o
+contato; se não tiver, buscar no LinkedIn.
+
+## Entrega
+- `COMERCIAL (NOVO)\Decisores - 15 redes de farmacia (07.12.2026).xlsx`, fora do git, com 3 abas:
+  - **RESUMO**: rede × 5 cargos. Verde = cargo achado; amarelo = só outro decisor (diretor comercial, coordenador…);
+    cinza = nada. Traz também a coluna "Já no MAPA" e a linha "Redes com o cargo achado";
+  - **DECISORES**: uma linha por pessoa (51), com rede, cargo pedido, cargo no LinkedIn, link, fonte e nível de
+    confiança. Tem filtro e cabeçalho congelado;
+  - **COMO FOI FEITO**: método, níveis de confiança e cuidados.
+- Script: `scripts cruzamento/avulsos/mapa_final/decisores_planilha.py <cand.tsv> <saida.xlsx>`.
+  - O `cand.tsv` (rede, alvo, nome, link, cargo, fonte) fica em `mapa_final/dados/contatos_2311/decisores_0712/`,
+    local e fora do git, porque tem nomes.
+
+## Como foi feito
+1. Contatos que já existiam: aba "Alessandra Dayan VF", colunas P:AD (5 cargos × Nome/LinkedIn/Cargo). 5 das 15 redes já
+   tinham alguém.
+2. Busca pública: `site:br.linkedin.com/in "<rede>" (compras OR supply OR diretor OR CEO OR suprimentos)`, pelo
+   Firecrawl. Quando não vinha nada, a busca era ampliada (sem aspas ou com o nome alternativo da rede). Também foram
+   usadas notícias e páginas de RI para achar o CEO.
+3. Níveis de confiança:
+   - "Confirmado no perfil";
+   - "Trecho do LinkedIn (conferir)";
+   - "Aproximado";
+   - "Notícia (sem perfil achado)".
+
+## Números de conferência
+- 51 pessoas.
+- Redes com o cargo achado:
+  - CEO: 8 de 15;
+  - diretor de compras: 4;
+  - diretor de supply: 1;
+  - gerente de compras: 7;
+  - gerente de supply: 6.
+- Redes fracas, sem compras/supply: 4 (a rede de SP de nome "Drogão", a de ES, uma das do RJ e uma de SP com o CEO
+  achado só em notícia).
+
+## Pendente
+- Aprofundar as redes fracas pela aba **Pessoas** da página da empresa no LinkedIn, na conta do usuário. Ir devagar
+  (regras no CLAUDE.md).
+- Se o usuário pedir, gravar os contatos novos na Alessandra Dayan VF P:AD.
+
+## Lições
+- Rede pequena/regional quase não tem diretor de supply no LinkedIn: o cargo costuma ser "gerente de compras e
+  suprimentos" ou "diretor comercial". A planilha põe essas pessoas como "outro decisor" e não força o cargo.
+- O título do perfil pode estar desatualizado (pessoa que mudou de rede): marcar "conferir".
