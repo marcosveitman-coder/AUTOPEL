@@ -94,3 +94,24 @@ contato; se não tiver, buscar no LinkedIn.
   - teste da macro do duplo clique com 390/390 OK;
   - MAPA conferido pelo hash antes da troca (o usuário o salvou às 13:13).
 - A planilha separada foi apagada, a pedido do usuário. Há uma cópia no %TEMP%\dec.
+
+## 5ª parte: lojas próprias × franquia/associação (coluna A da aba DECISORES)
+- O usuário criou a coluna A ("lojas proprias OU franquias/ associaçoes"). Ela foi preenchida nas linhas 7–43 com a
+  classificação e a evidência.
+- Método:
+  1. sites e imprensa do setor (Giro News, Mercado & Consumo, Brazil Journal, sites das redes);
+  2. **Receita, cópia local**: `mapa_final/modelo_redes_receita.py` conta as lojas ativas (CNAE de farmácia/perfumaria) com
+     o nome da rede no fantasia, agrupadas pela raiz do CNPJ. Quase tudo numa raiz (ou em poucas do grupo) = lojas
+     próprias. Dezenas de raízes com 1 loja cada = associação/franquia. Roda em cerca de 10 min.
+- Resultado:
+  - 12 redes de lojas próprias;
+  - Drogaria Total é **associação**: 148 lojas em 132 CNPJs, Grupo Total com a cooperativa Coopertotal;
+  - Grupo Tapajós é **misto**: lojas próprias + franquias Flexfarma;
+  - Farma Ponte tem lojas próprias em 14 CNPJs do grupo familiar, marcada para conferir;
+  - **Lojas REDE não é drogaria**: é uma rede de perfumaria e beleza de MG.
+- Armadilhas da contagem pelo nome:
+  - nomes genéricos (Rosário, Farmalife, Venâncio) pegam farmácias homônimas de 1 loja; olhar só as raízes grandes;
+  - redes cujas lojas têm outro nome fantasia (Tapajós: Santo Remédio/FarmaBem; A Nossa Drogaria) dão 0 e precisam da
+    notícia.
+- Gravação: `decisores_coluna.ps1` (só a coluna A) numa cópia. Conferência: só 37 células da coluna A mudaram, nenhuma
+  outra aba mudou, macro com 390/390 OK.
