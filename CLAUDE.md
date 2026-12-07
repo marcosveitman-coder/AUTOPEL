@@ -378,7 +378,11 @@ Armadilhas reais já vistas:
   o usuário resolver; nunca contornar. Filtro da VF (drogarias): `mapa_final/filtro_vf.ps1`.
 - **Decisores de uma lista de redes** (07/12; `mapa_final/decisores_planilha.py`): RESUMO rede × cargo + DECISORES com
   nível de confiança. Em 07/12 o login do LinkedIn **não ficou salvo** no navegador embutido (voltava ao login): usar a busca
-  pública com cargos amplos (comprador, suprimentos, logística, sócio) + "CEO da <rede>" em notícias/QSA.
+  pública com cargos amplos (comprador, suprimentos, logística, sócio) + "CEO da <rede>" em notícias/QSA. Na 3ª tentativa
+  funcionou: o usuário entra pelo painel e as trocas de página são feitas **por `location.href` via JavaScript** (a navegação
+  da ferramenta derrubava a sessão); busca `/search/results/people/?keywords="<rede>" <cargo>`, uma palavra de cargo por vez.
+  **Entrega no MAPA** (pedido do usuário, sem arquivo separado): aba "DECISORES DD.MM.AAAA" com Nome | Cargo | LinkedIn por
+  nível (CEO, diretoria, gerência, coordenação), feita com `decisores_mapa.py` → `decisores_grava.ps1`.
 - **Contatos dentro do MAPA** (23/11; `contatos_mapa.py` → `grava_contatos.ps1`): Alessandra Dayan VF P:AD (5 cargos × Nome/
   LinkedIn/Cargo, cabeçalho do usuário em P7:AD8, filtro mantido) e AB:AP nas ESTACIONAMENTO/POSTOS FINAL (cabeçalho copiado
   da VF para AB5:AP6). Sem arquivo e sem aba novos (pedido do usuário).

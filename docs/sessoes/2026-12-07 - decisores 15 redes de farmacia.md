@@ -73,3 +73,24 @@ contato; se não tiver, buscar no LinkedIn.
   vêm muitos CEOs de outras empresas.
 - +12 pessoas, total de 75. Novo nível de confiança: "Cargo atual (busca na conta do LinkedIn)".
 - CEO em 12 de 15 redes, gerente de supply em 9 e gerente de compras em 8. A Drogaria Moderna continua sem diretoria.
+
+## 4ª parte: dentro do MAPA, com links por nível
+- Pedido: colocar tudo no **MAPA MERCADO V2.xlsm**, numa aba com a data de hoje, sem arquivo separado, e com os links do
+  LinkedIn numa coluna para cada nível hierárquico.
+- Entrega: aba **"DECISORES 07.12.2026"**, no fim do MAPA.
+  - Cabeçalho na linha 6. As linhas 1–3 têm o título, como ler e a legenda das marcas.
+  - A–D: prioridade, rede, nº de lojas e UF.
+  - 4 grupos de Nome | Cargo | LinkedIn: CEO/SÓCIO (E–G), DIRETORIA (H–J), GERÊNCIA (K–M) e COORDENAÇÃO/COMPRADOR (N–P).
+  - Rede com mais de uma pessoa no mesmo nível ganha mais linhas (37 linhas para 75 pessoas). Compras e supply vêm
+    primeiro.
+  - 68 hiperlinks. 7 pessoas vieram de notícia e estão como "perfil não achado".
+  - Marcas no cargo: [conferir], [notícia; conferir] e [já no MAPA].
+  - Tem filtro e painel congelado.
+- Scripts:
+  - `mapa_final/decisores_mapa.py` (cand.tsv → grade.tsv, local);
+  - `mapa_final/decisores_grava.ps1`, que grava numa cópia pelo Excel com macros desligadas e eventos parados.
+- Conferência:
+  - valores de todas as outras abas iguais ao backup (só entrou a aba nova);
+  - teste da macro do duplo clique com 390/390 OK;
+  - MAPA conferido pelo hash antes da troca (o usuário o salvou às 13:13).
+- A planilha separada foi apagada, a pedido do usuário. Há uma cópia no %TEMP%\dec.
