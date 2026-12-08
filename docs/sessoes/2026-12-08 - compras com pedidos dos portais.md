@@ -1,0 +1,50 @@
+# Sessão 08/12/2026 — compra de 3 meses com os pedidos dos portais de clientes
+
+Registro sem nomes de clientes, compradores ou portais (repositório público).
+
+## Pedidos
+1. Explicar o racional e as fórmulas da compra do mês vigente, próximo mês e mês subsequente, e dizer em que colunas estão
+   (AT/AV/AX quantidade, AU/AW/AY R$; trimestre em CJ/CK).
+2. No arquivo **"Relatorio Revenda atualizado (PEDIDOS PORTAIS).xlsx"** (criado pelo usuário, com a coluna DH "Ped_Portais"),
+   considerar os pedidos dos portais nas colunas AT a AY, mantendo os 2 meses de estoque. **Nada no arquivo original.**
+3. Confirmar o entendimento do usuário: "a correção deveria acontecer só no mês vigente".
+
+## Resposta ao item 3
+Só em parte:
+- item **abaixo** do PontoPedido: só o mês vigente muda (sobe o tamanho do pedido do portal);
+- item **com sobra**: o pedido do portal consome a sobra, e o próximo mês (às vezes o subsequente) também sobe;
+- as fórmulas AV e AX precisam mudar de qualquer jeito: elas usam a compra do mês vigente. Mudando só a AT, o próximo mês
+  entenderia que a quantidade do portal ficou em estoque e compraria a menos.
+
+## Entrega
+Só no arquivo (PEDIDOS PORTAIS), aba Geral:
+- AT = `SE(PontoPedido=0; MÁXIMO(0; Portal−Saldo); MÁXIMO(0; PontoPedido−(Saldo−Portal)))`
+- AV = `SE(PontoPedido=0; 0; MÁXIMO(0; PontoPedido−(Saldo−Portal+AT−MedContr)))`
+- AX = `SE(PontoPedido=0; 0; MÁXIMO(0; PontoPedido−(Saldo−Portal+AT+AV−2×MedContr)))`
+
+AU, AW, AY, CJ, CK, CL, as dinâmicas, a PLANO de AÇAO e a tabela de acompanhamento acompanham.
+
+## Conferência
+- Só as fórmulas de AT, AV e AX mudaram; o recálculo bate nas 4.279 linhas.
+- 46 abas e 67 dinâmicas; larguras e alturas iguais; nenhum valor digitado mudou; abre no Excel.
+- SKUs que mudaram: 442 no mês vigente, 491 no próximo, 238 no subsequente. Em R$: cerca de +41%, +27% e +7%.
+- O arquivo original ficou com a mesma data e o mesmo tamanho.
+- Arquivo final menor (31 → 25,5 MB) só pela compressão.
+
+## O que a origem mostra (aba PEDIDOS PORTAIS)
+- Um código por linha (o PROCV pega o total); 53 códigos da Geral não aparecem nela (ficam com 0).
+- PontoPedido, MedContr, Reserva, Disponível e VendProt iguais aos da Geral: mesma foto.
+- O "Comprar" dessa exportação **não** desconta os portais.
+- Em 333 SKUs o total Ped_Portais é maior que a soma das 11 colunas por portal (nunca menor): há quantidade de uma origem
+  que não aparece detalhada.
+
+## Pendente / perguntar
+- **Contagem em dobro:** o pedido do portal que já virou pedido de venda no TOTVS sai do Ped_Portais? Em 233 dos 1.262 SKUs
+  com pedido de portal o VendProt é maior ou igual a ele, e não dá para saber pelos números se há repetição.
+- Na versão nova, os textos explicativos (LEIA-ME COMPRAS e rodapé da PROGRAMACAO TRIMESTRE) ainda descrevem a conta sem
+  portais. A contagem de Marcas e SKUs do acompanhamento segue o Comprar do TOTVS (sem portais).
+- As colunas da metodologia CLAUDE (CM em diante) não consideram os portais.
+
+## Lições
+- No Excel em português daqui a função é `MÁXIMO`; nas explicações anteriores foi escrito `MÁX`.
+- `cd` numa chamada de Bash muda a pasta de trabalho da sessão: usar caminhos completos.

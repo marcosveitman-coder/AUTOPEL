@@ -572,6 +572,13 @@ Armadilhas reais já vistas:
   divergências, Comprado vencido ou sem data, rupturas que o Comprado já cobre e cenários (sessão de 05/11).
 - Script: `avulsos/compras/revisa_relatorio_revenda.ps1` (+ `confere_revenda.py`). Sessão: `docs/sessoes/2026-10-23 -
   revisao do relatorio revenda (compras).md`.
+- **Versão "(PEDIDOS PORTAIS)"** (08/12/2026; arquivo separado, **o original não leva essa conta**): a aba PEDIDOS PORTAIS
+  (exportação do Power BI) alimenta a coluna DH "Ped_Portais" por PROCV do código. O pedido do portal sai do saldo
+  (`CI − DH`) nas **três** fórmulas AT, AV e AX (mudar só a AT reduz os meses seguintes por engano). Em item com sobra,
+  o próximo mês também sobe. Scripts: `avulsos/compras/pedidos_portais.ps1` → `devolve_layout.py` → `confere_portais.py`.
+  - O "Comprar" do TOTVS/Power BI **não** considera os portais. Não está confirmado se o pedido do portal que vira pedido
+    de venda sai do Ped_Portais (senão conta em dobro com VendProt).
+  - No Excel daqui a função é `MÁXIMO` (não `MÁX`).
 
 ---
 
