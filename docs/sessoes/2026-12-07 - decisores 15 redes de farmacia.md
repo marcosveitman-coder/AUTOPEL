@@ -392,3 +392,40 @@ O `decisores_aba_rede.ps1` ganhou:
 
 **Lição:** o Jina Reader lê bem páginas abertas, mas não perfis do LinkedIn em série. Para conferir a empresa atual, o
 caminho é o buscador. Para muitas pessoas, use o Firecrawl ou a conta do usuário, devagar.
+
+---
+
+## Parte 13 — abas de 10 redes de uma vez (08/12/2026)
+
+**Pedido:** uma aba por rede, com compradores e decisores e o link do LinkedIn, para estas redes:
+FARMA PONTE, DROGÃO SUPER, DROGARIA MODERNA, DROGARIA MINAS BRASIL, GRUPO TAPAJOS, REDEPHARMA, A NOSSA DROGARIA,
+FARMACIA SANTA LUCIA, FARMACIAS VALE VERDE e FARMACIAS LOJAS REDE. Os nomes das abas são os do usuário.
+
+**Método:**
+- 2 a 3 buscas por rede (WebSearch, `allowed_domains: ["linkedin.com"]`, cargos de diretoria, compras, supply e
+  logística), mais notícias para CEO e sócios;
+- as pessoas que já estavam na aba DECISORES 07.12.2026 foram aproveitadas e marcadas;
+- conferência da empresa atual pelo buscador, uma busca por pessoa ou por grupo de nomes da mesma rede.
+
+**Resultado:** 64 pessoas no total, de 3 a 8 por rede. 36 confirmadas (perfil, post ou notícia) e 28 não confirmadas, que
+ficaram marcadas em vermelho.
+- Saíram da lista as pessoas cujo perfil atual é de outra empresa (por exemplo, um gerente regional que hoje está em
+  outra rede e um gerente de supply que hoje está na indústria).
+- **Lojas REDE** é rede de perfumaria e beleza em BH, e não drogaria. Isso está avisado no título da aba.
+- **Grupo Tapajós:** varejo (Santo Remédio, FarmaBem, FlexFarma) e atacado (Tapajós Distribuidora). O comprador do
+  atacado está marcado como tal.
+- Os nomes que o buscador não acha são, quase todos, perfis pequenos que vieram da DECISORES. Dá para refazer a
+  conferência pelo Firecrawl quando os créditos voltarem.
+
+**Entrega:** 10 abas novas no fim do MAPA (83 abas), com o layout da DROGAL e a coluna H de conferência.
+
+**Conferência:**
+- só as 10 abas novas diferem;
+- o filtro da VF está igual;
+- macro: 390/390;
+- o MAPA estava fechado e sem mudança desde a gravação da parte 12.
+
+**Dados locais:** `dados/contatos_2311/decisores_0712/lote_0812/*.tsv`.
+
+**Lição:** o buscador trata OR entre nomes de forma fraca. Para conferir pessoas, faça uma busca por pessoa, com nome e
+rede. Rede pequena tem pouco perfil público, e o que sobra é post da empresa, notícia e QSA.
