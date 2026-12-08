@@ -303,3 +303,34 @@ da aba nova. **A linha dele na DECISORES não foi alterada**, e o usuário foi a
 - o MAPA estava fechado e sem mudança desde a gravação da Drogaria Total.
 
 **Dados locais:** `dados/contatos_2311/decisores_0712/d1000_0812.tsv`.
+
+---
+
+## Parte 11 — aba da DROGARIA VENANCIO (08/12/2026)
+
+**Pedido:** a mesma aba para a Venancio. A busca foi pelo WebSearch com `allowed_domains: ["linkedin.com"]`.
+
+**Resultado:** 14 pessoas, 6 já estavam na DECISORES.
+- **Diretoria (7):**
+  - presidente e fundador;
+  - 2 diretores da família;
+  - diretor comercial/supply;
+  - diretor de operações e vendas;
+  - **diretor de logística** (3 CDs);
+  - finanças, marcado [aproximado].
+- **Gerência (4):** 2 de compras, 1 de supply e estoque, 1 financeiro.
+- **Supervisores (2):** planejamento de demanda e abastecimento; logística.
+- **Comprador sênior (1).**
+- Ficaram de fora:
+  - ex-funcionários (um gerente de produto que foi para outra empresa; um ex-líder de logística);
+  - o diretor comercial citado numa matéria de 2023, que parece ter sido substituído.
+
+**Entrega:** aba **DROGARIA VENANCIO** no fim do MAPA (73 abas), com 14 linhas e 14 links.
+
+**Conferência:**
+- só a aba nova difere;
+- o filtro da VF está igual;
+- macro: 390/390;
+- o MAPA estava fechado e sem mudança desde a gravação da d1000.
+
+**Dados locais:** `dados/contatos_2311/decisores_0712/venancio_0812.tsv`.
