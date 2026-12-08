@@ -576,8 +576,8 @@ Armadilhas reais já vistas:
   (exportação do Power BI) alimenta a coluna DH "Ped_Portais" por PROCV do código. O pedido do portal sai do saldo
   (`CI − DH`) nas **três** fórmulas AT, AV e AX (mudar só a AT reduz os meses seguintes por engano). Em item com sobra,
   o próximo mês também sobe. Scripts: `avulsos/compras/pedidos_portais.ps1` → `devolve_layout.py` → `confere_portais.py`.
-  - O "Comprar" do TOTVS/Power BI **não** considera os portais. Não está confirmado se o pedido do portal que vira pedido
-    de venda sai do Ped_Portais (senão conta em dobro com VendProt).
+  - O "Comprar" do TOTVS/Power BI **não** considera os portais. **VendProt e Ped_Portais são informações distintas que se
+    complementam** (confirmado pelo usuário em 08/12): descontar as duas está certo, não há contagem em dobro.
   - No Excel daqui a função é `MÁXIMO` (não `MÁX`).
 
 ---

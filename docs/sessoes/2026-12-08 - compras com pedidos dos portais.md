@@ -38,9 +38,11 @@ AU, AW, AY, CJ, CK, CL, as dinâmicas, a PLANO de AÇAO e a tabela de acompanham
 - Em 333 SKUs o total Ped_Portais é maior que a soma das 11 colunas por portal (nunca menor): há quantidade de uma origem
   que não aparece detalhada.
 
-## Pendente / perguntar
-- **Contagem em dobro:** o pedido do portal que já virou pedido de venda no TOTVS sai do Ped_Portais? Em 233 dos 1.262 SKUs
-  com pedido de portal o VendProt é maior ou igual a ele, e não dá para saber pelos números se há repetição.
+## Decisão do usuário
+- **VendProt (coluna P) e Ped_Portais (coluna DH) são informações distintas que se complementam.** Não há contagem em dobro:
+  a conta fica como foi gravada. (A dúvida surgiu porque em 28 SKUs os dois números são iguais.)
+
+## Pendente
 - Na versão nova, os textos explicativos (LEIA-ME COMPRAS e rodapé da PROGRAMACAO TRIMESTRE) ainda descrevem a conta sem
   portais. A contagem de Marcas e SKUs do acompanhamento segue o Comprar do TOTVS (sem portais).
 - As colunas da metodologia CLAUDE (CM em diante) não consideram os portais.
