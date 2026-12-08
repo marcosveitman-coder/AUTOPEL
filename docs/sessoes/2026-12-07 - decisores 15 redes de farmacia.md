@@ -190,3 +190,44 @@ diretor/gerente/CEO/head; coordenador/supervisor/logística/operações; supply/
 nivel | nome | cargo | link | fonte | ja_no_mapa. Serve para outras redes.
 
 **Dados locais (fora do git):** `dados/contatos_2311/decisores_0712/drogal_0812.tsv`.
+
+---
+
+## Parte 8 — aba da rede Drogarias Nissei (08/12/2026)
+
+**Pedido:** fazer para a Nissei o mesmo que foi feito para a Drogal: buscar compradores e decisores com o link do LinkedIn
+e criar uma aba "Drogarias Nissei" com a tabela.
+
+**Busca:**
+- Firecrawl com `site:br.linkedin.com/in "Nissei"` mais grupos de cargos.
+- A página **Diretoria** do site de RI da Nissei (empresa aberta) dá a diretoria oficial com a área de cada diretor. O
+  **CFO responde também por compras indiretas**, ou seja, materiais de uso e consumo.
+- No meio da busca os créditos do Firecrawl acabaram; ele volta no dia seguinte, com o crédito diário. O resto da busca
+  foi feito pelo WebSearch com `allowed_domains: ["linkedin.com"]`.
+- Resultado: **33 pessoas**:
+  - diretoria: 7 (3 sem perfil localizado);
+  - gerência: 9;
+  - coordenação: 7;
+  - compradores: 10.
+- **6 já estavam** na DECISORES 07.12.2026.
+- Ficaram de fora:
+  - ex-funcionários (o trecho mostra que saíram em 2026);
+  - gerentes de loja e farmacêuticos;
+  - perfis sem cargo legível.
+- Os perfis com "Farmacias e Drogarias Nissei" (nome antigo) estão marcados com [data a conferir].
+
+**Entrega:**
+- aba **Drogarias Nissei** no fim do MAPA (70 abas no total), com 33 linhas e 30 links;
+- mesmo layout da DROGAL.
+- O FOCO AUTOPEL agora também pega "indiretas" e "supply".
+
+**Conferência:**
+- só a aba nova difere;
+- o filtro da VF está igual;
+- macro: 390/390;
+- o MAPA estava fechado e sem mudança desde o backup quando foi trocado.
+
+**Dados locais:** `dados/contatos_2311/decisores_0712/nissei_0812.tsv`.
+
+**Lição:** para empresa de capital aberto, a página de diretoria do site de RI é a melhor fonte de decisores: é oficial e
+diz a área de cada diretor.

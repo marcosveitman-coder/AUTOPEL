@@ -9,7 +9,7 @@ $linhas = @(Get-Content -LiteralPath $Lista -Encoding UTF8 | Where-Object { $_ -
 $nLin = $linhas.Count; $nCol = 7
 $rotulo = @{ 'diretoria' = 'DIRETORIA'; 'gerencia' = 'GERÊNCIA'; 'coordenacao' = 'COORDENAÇÃO'; 'compradores' = 'COMPRADORES' }
 $cor = @{ 'diretoria' = 0xC6E0B4; 'gerencia' = 0xBDD7EE; 'coordenacao' = 0xFFE699; 'compradores' = 0xE2E2E2 }  # BGR
-$foco = 'suprimentos|não medicamento|nao medicamento|logística|logistica|despesas'
+$foco = 'suprimentos|não medicamento|nao medicamento|logística|logistica|despesas|indiretas|supply'
 
 $xl = New-Object -ComObject Excel.Application
 $xl.Visible = $false; $xl.DisplayAlerts = $false; $xl.EnableEvents = $false
