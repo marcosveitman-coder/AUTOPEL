@@ -3,11 +3,15 @@ Lê o TSV local de candidatos (rede, alvo, nome, link, cargo, fonte; o mesmo do 
 grade da aba: uma linha por rede × posição. Cada nível (CEO/sócio, diretor, gerente, coordenador/comprador) tem 3 colunas:
 nome, cargo e link do LinkedIn. Quando a rede tem mais de uma pessoa num nível, a rede ganha mais linhas.
 O TSV de saída tem nomes: fica fora do git. A gravação no MAPA é feita pelo decisores_grava.ps1.
-Uso: python decisores_mapa.py "<cand.tsv>" "<grade.tsv>" """
+Uso: python decisores_mapa.py "<cand.tsv>" "<grade.tsv>" ["<redes.tsv>"]
+Com o 3º argumento (08/12, complemento pelas redes da Alessandra Dayan VF), a lista de redes vem de um TSV local com
+cabeçalho prior | chave | nome | lojas | uf | modelo, e a grade ganha uma 17ª coluna com o modelo (lojas próprias ou
+associação/franquia), que o decisores_anexa.ps1 grava na coluna A da aba."""
 import sys, csv
 sys.path.insert(0, __import__('os').path.dirname(__file__))
 
 ENT, SAI = sys.argv[1:3]
+REDES_TSV = sys.argv[3] if len(sys.argv) > 3 else None
 REDES = [
     ('P1', 'Drogal', 'Drogal', '400', 'Interior de SP (e MG)'),
     ('P1', 'Nissei', 'Drogarias Nissei', '470', 'PR, SC, SP'),
@@ -25,6 +29,11 @@ REDES = [
     ('P3', 'Vale Verde', 'Farmácias Vale Verde', '', 'PR'),
     ('P3', 'Lojas Rede', 'Lojas REDE', '70', 'A confirmar'),
 ]
+MODELO = {}
+if REDES_TSV:
+    tab = list(csv.DictReader(open(REDES_TSV, encoding='utf-8'), delimiter='\t'))
+    REDES = [(t['prior'], t['chave'], t['nome'], t['lojas'], t['uf']) for t in tab]
+    MODELO = {t['chave']: t.get('modelo', '') for t in tab}
 NIVEIS = ['CEO / SÓCIO', 'DIRETORIA', 'GERÊNCIA', 'COORDENAÇÃO / COMPRADOR']
 
 
@@ -84,6 +93,8 @@ for prior, chave, nome, lojas, uf in REDES:
                 lin += [r['nome'], r['cargo'] + nota(r), link if link.startswith('http') else 'perfil não achado']
             else:
                 lin += ['', '', '']
+        if REDES_TSV:
+            lin.append(MODELO.get(chave, ''))
         saida.append(lin)
 
 with open(SAI, 'w', encoding='utf-8', newline='') as f:

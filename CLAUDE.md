@@ -382,7 +382,9 @@ Armadilhas reais já vistas:
   funcionou: o usuário entra pelo painel e as trocas de página são feitas **por `location.href` via JavaScript** (a navegação
   da ferramenta derrubava a sessão); busca `/search/results/people/?keywords="<rede>" <cargo>`, uma palavra de cargo por vez.
   **Entrega no MAPA** (pedido do usuário, sem arquivo separado): aba "DECISORES DD.MM.AAAA" com Nome | Cargo | LinkedIn por
-  nível (CEO, diretoria, gerência, coordenação), feita com `decisores_mapa.py` → `decisores_grava.ps1`.
+  nível (CEO, diretoria, gerência, coordenação), feita com `decisores_mapa.py` → `decisores_grava.ps1`. Complemento de 08/12 pelas
+  redes visíveis num filtro da VF: `decisores_mapa.py` com o TSV de redes → `decisores_anexa.ps1` (acrescenta no fim da aba; o filtro
+  da VF não se mexe).
 - **Contatos dentro do MAPA** (23/11; `contatos_mapa.py` → `grava_contatos.ps1`): Alessandra Dayan VF P:AD (5 cargos × Nome/
   LinkedIn/Cargo, cabeçalho do usuário em P7:AD8, filtro mantido) e AB:AP nas ESTACIONAMENTO/POSTOS FINAL (cabeçalho copiado
   da VF para AB5:AP6). Sem arquivo e sem aba novos (pedido do usuário).

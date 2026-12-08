@@ -115,3 +115,46 @@ contato; se não tiver, buscar no LinkedIn.
     notícia.
 - Gravação: `decisores_coluna.ps1` (só a coluna A) numa cópia. Conferência: só 37 células da coluna A mudaram, nenhuma
   outra aba mudou, macro com 390/390 OK.
+
+---
+
+## Parte 6 (08/12/2026) — complemento com as redes da "Alessandra Dayan VF" filtrada
+
+**Pedido:** completar a aba DECISORES 07.12.2026 com as redes de farmácia e os possíveis contatos das linhas **visíveis** da
+"Alessandra Dayan VF", sem mexer no filtro dela.
+
+**Filtro encontrado na VF:** cabeçalho na linha 8, autofiltro D8:O558, com STATUS AUTOPEL = INATIVO ou NÃO É CLIENTE e
+SEGMENTO = DROGARIA. Ficam **24 redes visíveis**. Cinco já estavam na aba: Drogal, Nissei, d1000, Venâncio e Redepharma
+(na VF aparece como "PEDPHARMA; REDEBELLA"). **Entraram 19 redes novas.**
+
+**Como foi feito:**
+- os contatos que já estavam na VF (colunas P:AD) entram marcados com [já no MAPA];
+- os outros vêm da busca pública `site:br.linkedin.com/in "<rede>" + cargos`, pelo Firecrawl (créditos renovados), e ficam marcados com [conferir];
+- uma pessoa da VF que faltava numa rede já existente (compras da Redepharma) entrou num espaço vazio da coordenação, na linha 30;
+- cargos antigos ficaram fora: o diretor da Afiminas de 2016–2018 e o gerente da Nossa Rede de 2012–2015, que estavam na VF;
+- perfis genéricos com o nome da empresa (UAI Farma, Nossa Rede) também ficaram fora.
+
+**Entrega:**
+- MAPA MERCADO V2, aba DECISORES 07.12.2026: **linhas 44–78** (35 linhas, 19 redes, 67 pessoas). Na aba toda são 136 hiperlinks.
+- PRIORIDADE = "VF" + a letra do porte da VF (A–D).
+- Coluna A = REDE PRÓPRIA ou ASSOCIAÇÃO / FRANQUIA, com a classificação da VF. Para essas redes não houve pesquisa na Receita.
+- O filtro da aba vai até B6:Q78, e o título da B1 foi atualizado.
+- A Afiminas ficou sem nome: a busca só trouxe consultores e marketing.
+
+**Conferência:**
+- só a aba DECISORES mudou (`difere.py`);
+- o filtro da VF está igual (o XML do autoFilter é idêntico);
+- teste da macro: 390/390 OK;
+- o MAPA não tinha mudado desde o backup e estava fechado quando foi trocado.
+
+**Scripts:**
+- `mapa_final/decisores_mapa.py`: o 3º argumento opcional é o TSV de redes (prior, chave, nome, lojas, uf, modelo);
+- `mapa_final/decisores_anexa.ps1` (novo): acrescenta redes no fim da aba que já existe e põe pessoas extras numa coordenação vazia.
+
+**Dados locais (fora do git):** em `dados/contatos_2311/decisores_0712/`, os arquivos `redes_vf_0812.tsv`, `cand_vf_0812.tsv`,
+`grade_vf_0812.tsv` e `extra_vf_0812.tsv`.
+
+**Pendente / cuidado:**
+- os cargos marcados [conferir] vêm do trecho da busca;
+- "Gerente" de rede associativa pode ser gerente de loja (Capilé, Drogamais);
+- o CEO/presidente da Drogaria Araujo não apareceu na busca.
