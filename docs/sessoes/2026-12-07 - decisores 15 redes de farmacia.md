@@ -429,3 +429,30 @@ ficaram marcadas em vermelho.
 
 **Lição:** o buscador trata OR entre nomes de forma fraca. Para conferir pessoas, faça uma busca por pessoa, com nome e
 rede. Rede pequena tem pouco perfil público, e o que sobra é post da empresa, notícia e QSA.
+
+---
+
+## Parte 14 — revisão geral das 15 redes (08/12/2026, noite)
+
+**Pedido:** revisão geral das 15 abas de decisores, acrescentando pessoas correlacionadas com cargo interessante.
+
+**Método:**
+- o Firecrawl estava sem créditos, então usamos só o buscador (WebSearch com domínio linkedin.com);
+- uma busca de compras, suprimentos e logística por rede, mais buscas por nome para os perfis que apareceram;
+- conferência das 15 listas entre si: nomes e links repetidos, links fora do padrão, cargo vazio e caracteres quebrados.
+
+**Resultado:**
+- 163 pessoas, sem repetição entre redes. Os únicos links fora do padrão (página "pessoas" da Coopertotal) são propositais.
+- Entraram 3 pessoas:
+  - Drogão Super: compradora de suprimentos da distribuidora do mesmo grupo;
+  - Lojas REDE: superintendente comercial e gerente comercial.
+- Nenhuma troca de empresa nova. O gerente regional que tinha saído da Moderna continua na Venancio.
+- **Achado:** a Drogaria Moderna (Volta Redonda) pertence ao grupo OFS RJ. Um post antigo de funcionário da Moderna cita um diretor
+  com o mesmo nome do diretor da A Nossa Drogaria. Ficou fora da aba da Moderna até ser confirmado.
+- O caractere quebrado na aba com "Ã" era só do terminal: a célula está certa (U+00C3).
+
+**Gravação:** as duas abas foram regravadas com `decisores_aba_rede.ps1 -Substituir`. Conferência: só essas abas mudaram, o filtro
+da VF está igual e a macro passou (390/390).
+
+**Lição:** para checar acento numa célula, ver o código do caractere e não o que o terminal mostra (o console do Git Bash não mostra
+o "Ã").
