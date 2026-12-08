@@ -158,3 +158,35 @@ SEGMENTO = DROGARIA. Ficam **24 redes visíveis**. Cinco já estavam na aba: Dro
 - os cargos marcados [conferir] vêm do trecho da busca;
 - "Gerente" de rede associativa pode ser gerente de loja (Capilé, Drogamais);
 - o CEO/presidente da Drogaria Araujo não apareceu na busca.
+
+---
+
+## Parte 7 — aba própria de uma rede: DROGAL (08/12/2026)
+
+**Pedidos:**
+1. buscar os perfis de compradores e decisores da Drogal e os links do LinkedIn deles;
+2. criar uma aba **DROGAL** no MAPA com a tabela.
+
+**Busca:** Firecrawl com `site:br.linkedin.com/in "Drogal"` mais grupos de cargos (comprador/compras/suprimentos;
+diretor/gerente/CEO/head; coordenador/supervisor/logística/operações; supply/categorias), além de notícias para achar o diretor.
+- Resultado: **27 pessoas** em 4 níveis. **5 já estavam** na DECISORES 07.12.2026 e **22 são novas**.
+- O diretor administrativo (que também preside a associação do setor) aparece em notícias, mas o perfil dele no LinkedIn
+  não foi achado.
+- Ficaram de fora: gerentes de loja, farmacêuticos e auxiliares.
+- O cargo foi lido no resumo do perfil e precisa ser conferido antes da abordagem.
+
+**Entrega:** aba **DROGAL** no fim do MAPA MERCADO V2 (69 abas no total).
+- Título nas linhas 1–3 e cabeçalho na linha 5: NÍVEL | NOME | CARGO | LINKEDIN | FOCO AUTOPEL | JÁ NA DECISORES | FONTE.
+- 27 linhas e 26 hiperlinks, com filtro e o painel congelado em C6.
+- **FOCO AUTOPEL = SIM** quando o cargo é de suprimentos, não medicamentos, logística ou despesas.
+
+**Conferência:**
+- `difere.py`: só a aba DROGAL é nova e nenhuma outra aba mudou;
+- o filtro da VF está igual;
+- macro: 390/390 OK;
+- o MAPA estava fechado e sem mudança desde o backup quando foi trocado.
+
+**Script:** `mapa_final/decisores_aba_rede.ps1` (novo). Ele cria a aba de uma rede a partir de um TSV com
+nivel | nome | cargo | link | fonte | ja_no_mapa. Serve para outras redes.
+
+**Dados locais (fora do git):** `dados/contatos_2311/decisores_0712/drogal_0812.tsv`.
