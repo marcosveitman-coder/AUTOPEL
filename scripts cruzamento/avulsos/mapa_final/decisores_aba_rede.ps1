@@ -1,12 +1,16 @@
 ﻿# Cria uma aba com os decisores de UMA rede (lista do TSV) no fim de uma CÓPIA do MAPA, pelo Excel (08/12/2026).
-# TSV (UTF-8, com cabeçalho): nivel | nome | cargo | link | fonte | ja_no_mapa (sim/nao)
+# TSV (UTF-8, com cabeçalho): nivel | nome | cargo | link | fonte | ja_no_mapa (sim/nao) [| conferencia]
+# A 7ª coluna (opcional) vira a coluna H "CONFERÊNCIA DA EMPRESA ATUAL" (buscador/Jina, 08/12).
+# -Substituir: se a aba já existe, limpa e regrava no mesmo lugar (senão, para com erro).
 # Ordem e cor por nível: diretoria, gerencia, coordenacao, compradores. Coluna "FOCO AUTOPEL" marca quem compra
 # suprimentos / não medicamentos / logística (quem decide bobina, etiqueta e embalagem).
 # Uso: powershell -File decisores_aba_rede.ps1 -Copia <MAPA copia.xlsm> -Lista <rede.tsv> -Aba "DROGAL" -Rede "REDE DROGAL" -Data "08/12/2026"
-param([string]$Copia, [string]$Lista, [string]$Aba, [string]$Rede, [string]$Data)
+param([string]$Copia, [string]$Lista, [string]$Aba, [string]$Rede, [string]$Data, [switch]$Substituir)
 $ErrorActionPreference = 'Stop'
 $linhas = @(Get-Content -LiteralPath $Lista -Encoding UTF8 | Where-Object { $_ -ne '' } | Select-Object -Skip 1)
-$nLin = $linhas.Count; $nCol = 7
+$nLin = $linhas.Count
+$temConf = ($linhas[0].Split("`t").Count -ge 7)
+$nCol = if ($temConf) { 8 } else { 7 }
 $rotulo = @{ 'diretoria' = 'DIRETORIA'; 'gerencia' = 'GERÊNCIA'; 'coordenacao' = 'COORDENAÇÃO'; 'compradores' = 'COMPRADORES' }
 $cor = @{ 'diretoria' = 0xC6E0B4; 'gerencia' = 0xBDD7EE; 'coordenacao' = 0xFFE699; 'compradores' = 0xE2E2E2 }  # BGR
 $foco = 'suprimentos|não medicamento|nao medicamento|logística|logistica|despesas|indiretas|supply|central de compras'
@@ -16,15 +20,24 @@ $xl.Visible = $false; $xl.DisplayAlerts = $false; $xl.EnableEvents = $false
 $xl.AutomationSecurity = 3
 try {
   $wb = $xl.Workbooks.Open($Copia)
-  foreach ($s in $wb.Worksheets) { if ($s.Name -eq $Aba) { throw "A aba '$Aba' já existe" } }
+  $ws = $null
+  foreach ($s in $wb.Worksheets) { if ($s.Name -eq $Aba) { $ws = $s } }
+  if ($ws -and -not $Substituir) { throw "A aba '$Aba' já existe (use -Substituir para regravar)" }
   $ativa = $wb.ActiveSheet.Name
-  $ws = $wb.Worksheets.Add([Type]::Missing, $wb.Worksheets.Item($wb.Worksheets.Count))
-  $ws.Name = $Aba
+  if ($ws) {
+    if ($ws.AutoFilterMode) { $ws.AutoFilterMode = $false }
+    $ws.Hyperlinks.Delete(); $ws.Cells.Clear()
+    $ws.Activate(); $xl.ActiveWindow.FreezePanes = $false
+  } else {
+    $ws = $wb.Worksheets.Add([Type]::Missing, $wb.Worksheets.Item($wb.Worksheets.Count))
+    $ws.Name = $Aba
+  }
 
   $ws.Range('A1').Value2 = "$Rede - COMPRADORES E DECISORES (pesquisa de $Data)"
   $ws.Range('A2').Value2 = 'Fonte: busca pública de perfis do LinkedIn. O cargo foi lido no resumo do perfil: confirmar no LinkedIn antes da abordagem. Clique no link para abrir o perfil.'
   $ws.Range('A3').Value2 = 'FOCO AUTOPEL = compra suprimentos, não medicamentos ou cuida da logística (quem decide bobinas, etiquetas e embalagens). JÁ NA DECISORES = a pessoa já está na aba DECISORES 07.12.2026.'
-  $cab = @('NÍVEL', 'NOME', 'CARGO', 'LINKEDIN', 'FOCO AUTOPEL', 'JÁ NA DECISORES', 'FONTE')
+  $cab = @('NÍVEL', 'NOME', 'CARGO', 'LINKEDIN', 'FOCO AUTOPEL', 'JÁ NA DECISORES', 'FONTE', 'CONFERÊNCIA DA EMPRESA ATUAL')
+  if ($temConf) { $ws.Range('A4').Value2 = "CONFERÊNCIA = em $Data, a empresa atual de cada pessoa foi conferida no buscador (trecho do perfil ou notícia) ou no Jina. NÃO CONFIRMADO = não achamos prova de que a pessoa segue na rede." }
   for ($c = 0; $c -lt $nCol; $c++) { $ws.Cells.Item(5, $c + 1).Value2 = $cab[$c] }
 
   $arr = New-Object 'object[,]' $nLin, $nCol
@@ -38,6 +51,7 @@ try {
     $arr[$i, 4] = if ($p[2] -match $foco) { 'SIM' } else { '' }
     $arr[$i, 5] = if ($p[5] -eq 'sim') { 'SIM' } else { '' }
     $arr[$i, 6] = $p[4]
+    if ($temConf) { $arr[$i, 7] = $p[6] }
   }
   $dados = $ws.Range($ws.Cells.Item(6, 1), $ws.Cells.Item(5 + $nLin, $nCol))
   $dados.Value = $arr
@@ -51,7 +65,7 @@ try {
 
   $ws.Cells.Font.Name = 'Calibri'; $ws.Cells.Font.Size = 10
   $ws.Range('A1').Font.Size = 14; $ws.Range('A1').Font.Bold = $true
-  $ws.Range('A2:A3').Font.Color = 0x595959
+  $ws.Range('A2:A4').Font.Color = 0x595959
   $cabR = $ws.Range($ws.Cells.Item(5, 1), $ws.Cells.Item(5, $nCol))
   $cabR.Interior.Color = 0x7F3F1F; $cabR.Font.Color = 0xFFFFFF; $cabR.Font.Bold = $true
   $cabR.HorizontalAlignment = -4108; $cabR.VerticalAlignment = -4108; $cabR.WrapText = $true
@@ -73,7 +87,13 @@ try {
   for ($i = 0; $i -lt $nLin; $i++) { if ($arr[$i, 4] -eq 'SIM') { $ws.Cells.Item(6 + $i, 5).Interior.Color = 0x99E6FF; $ws.Cells.Item(6 + $i, 5).Font.Bold = $true } }
   $lk = $ws.Range($ws.Cells.Item(6, 4), $ws.Cells.Item(5 + $nLin, 4))
   $lk.Font.Name = 'Calibri'; $lk.Font.Size = 9; $lk.Font.Color = 0xC1660E; $lk.Font.Underline = 2; $lk.WrapText = $false
-  $larg = @(14, 28, 44, 58, 10, 12, 34)
+  if ($temConf) {
+    for ($i = 0; $i -lt $nLin; $i++) {
+      if ([string]$arr[$i, 7] -like 'NÃO*') { $ws.Cells.Item(6 + $i, 8).Interior.Color = 0xCCC7FF; $ws.Cells.Item(6 + $i, 8).Font.Color = 0x06009C }
+      elseif ([string]$arr[$i, 7] -ne '') { $ws.Cells.Item(6 + $i, 8).Interior.Color = 0xCEEFC6; $ws.Cells.Item(6 + $i, 8).Font.Color = 0x006100 }
+    }
+  }
+  $larg = @(14, 28, 44, 58, 10, 12, 34, 44)
   for ($c = 0; $c -lt $nCol; $c++) { $ws.Columns.Item($c + 1).ColumnWidth = $larg[$c] }
   [void]$ws.Range($ws.Cells.Item(5, 1), $ws.Cells.Item(5 + $nLin, $nCol)).AutoFilter()
   $ws.Activate()

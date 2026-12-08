@@ -334,3 +334,61 @@ da aba nova. **A linha dele na DECISORES não foi alterada**, e o usuário foi a
 - o MAPA estava fechado e sem mudança desde a gravação da d1000.
 
 **Dados locais:** `dados/contatos_2311/decisores_0712/venancio_0812.tsv`.
+
+---
+
+## Parte 12 — conferência da empresa atual nas abas sem Firecrawl (08/12/2026)
+
+**Pedido:** conferir as abas feitas sem o Firecrawl (DROGARIA TOTAL, REDE D1000 (PROFARMA) e DROGARIA VENANCIO) com o
+método novo: buscador para achar a pessoa e Jina Reader (`r.jina.ai/<url>`) para ler a empresa atual do perfil.
+
+**O Jina não serve em escala para o LinkedIn.**
+- Ele leu o 1º perfil de cada lista: o título "Nome - Empresa | LinkedIn" e o link `topcard-current-company`.
+- Depois disso o LinkedIn manda para a tela de login, mesmo com `x-no-cache` e pausa de 25 s.
+- Ele confirmou só 3 pessoas (`mapa_final/jina_empresa_atual.py`).
+- A conferência das outras foi feita pelo buscador (WebSearch). Uma busca por pessoa: "nome" + rede, com
+  `allowed_domains: ["linkedin.com"]`. Também valem notícias e sites de mercado para quem é diretor de empresa aberta.
+- Vale como prova:
+  - o título do perfil com a rede;
+  - a experiência "até o momento";
+  - uma notícia recente.
+
+**Resultado:**
+
+| Aba | Confirmados | Não confirmados |
+|---|---|---|
+| DROGARIA TOTAL | 6 | 6 |
+| REDE D1000 | 11 | 2 |
+| DROGARIA VENANCIO | 13 | 1 |
+
+- Na Total, os não confirmados são:
+  - o presidente de notícia antiga;
+  - 2 perfis que o buscador não acha;
+  - um homônimo (consultor agro);
+  - 2 nomes sem perfil próprio.
+- Na d1000:
+  - o "diretor comercial" tem no perfil o título de **gerente** de produto do varejo (marcas exclusivas) e passou para a
+    gerência;
+  - **entraram 2 pessoas** achadas na conferência: o vice-presidente da rede e um gerente de planejamento de demanda do
+    grupo (supply; pode ser da distribuição).
+- Ninguém foi tirado: quem não foi confirmado ficou na aba, marcado.
+
+**Entrega:** as 3 abas foram regravadas no mesmo lugar, com a coluna nova **H "CONFERÊNCIA DA EMPRESA ATUAL"**:
+- verde = confirmado;
+- vermelho = NÃO CONFIRMADO;
+- nota na A4.
+
+O `decisores_aba_rede.ps1` ganhou:
+- a 7ª coluna opcional no TSV (`conferencia`);
+- `-Substituir`, que limpa a aba e regrava no mesmo lugar.
+
+**Conferência:**
+- só as 3 abas diferem;
+- o filtro da VF está igual;
+- macro: 390/390;
+- o MAPA estava fechado e sem mudança desde a gravação da Venancio.
+
+**Dados locais:** `*_0812_conf.tsv` e `jina_*.tsv` em `dados/contatos_2311/decisores_0712/`.
+
+**Lição:** o Jina Reader lê bem páginas abertas, mas não perfis do LinkedIn em série. Para conferir a empresa atual, o
+caminho é o buscador. Para muitas pessoas, use o Firecrawl ou a conta do usuário, devagar.

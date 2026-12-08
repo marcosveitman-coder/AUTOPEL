@@ -384,7 +384,7 @@ Armadilhas reais já vistas:
   **Entrega no MAPA** (pedido do usuário, sem arquivo separado): aba "DECISORES DD.MM.AAAA" com Nome | Cargo | LinkedIn por
   nível (CEO, diretoria, gerência, coordenação), feita com `decisores_mapa.py` → `decisores_grava.ps1`. Complemento de 08/12 pelas
   redes visíveis num filtro da VF: `decisores_mapa.py` com o TSV de redes → `decisores_anexa.ps1` (acrescenta no fim da aba; o filtro
-  da VF não se mexe). Aba de **uma** rede (ex.: DROGAL, 08/12): `decisores_aba_rede.ps1` com o TSV nivel|nome|cargo|link|fonte|ja_no_mapa.
+  da VF não se mexe). Aba de **uma** rede (ex.: DROGAL, 08/12): `decisores_aba_rede.ps1` com o TSV nivel|nome|cargo|link|fonte|ja_no_mapa. Conferir a empresa atual de cada pessoa (coluna opcional `conferencia` → H; `-Substituir` regrava a aba) pelo buscador, uma busca por nome + rede: o **Jina Reader** (`r.jina.ai`) só lê o 1º perfil do LinkedIn e depois cai no login (08/12).
 - **Contatos dentro do MAPA** (23/11; `contatos_mapa.py` → `grava_contatos.ps1`): Alessandra Dayan VF P:AD (5 cargos × Nome/
   LinkedIn/Cargo, cabeçalho do usuário em P7:AD8, filtro mantido) e AB:AP nas ESTACIONAMENTO/POSTOS FINAL (cabeçalho copiado
   da VF para AB5:AP6). Sem arquivo e sem aba novos (pedido do usuário).
