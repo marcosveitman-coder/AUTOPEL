@@ -231,3 +231,40 @@ e criar uma aba "Drogarias Nissei" com a tabela.
 
 **Lição:** para empresa de capital aberto, a página de diretoria do site de RI é a melhor fonte de decisores: é oficial e
 diz a área de cada diretor.
+
+---
+
+## Parte 9 — aba da rede DROGARIA TOTAL (08/12/2026)
+
+**Pedido:** fazer a mesma aba para a Drogaria Total. O usuário escolheu o "caminho 1": seguir sem o Firecrawl (sem crédito
+até 09/12 ~9h) e buscar pelo WebSearch com `allowed_domains: ["linkedin.com"]`. Há mais 13 redes pela frente, uma por pedido.
+
+**O que muda numa rede associativa:**
+- o Grupo Total administra as bandeiras Drogaria Total e Total Popular;
+- as compras, a armazenagem e a distribuição centrais ficam na **Coopertotal**, a cooperativa de compras em Jardinópolis-SP;
+- quem decide compra para a rede está na Coopertotal, e as lojas são de associados;
+- o gerente de compras de uma associada (ex.: loja de Barretos) pode comprar só para ela.
+
+**Resultado:** 12 pessoas, 6 já na DECISORES:
+- diretoria (6): presidente pelas notícias (sem perfil);
+- gerência (4): 2 da Coopertotal, achados só na lista de funcionários da página da empresa, com o link da lista;
+- compradores (2): a compradora da Coopertotal e o analista de estoque.
+
+Ficaram de fora:
+- a **Total Distribuidora** (Fortaleza), que usa "#GrupoTotal", mas é outra empresa;
+- os ex-funcionários.
+
+**Entrega:** aba **DROGARIA TOTAL** no fim do MAPA (71 abas), com 12 linhas e 11 links.
+
+**Mudança no script:** o FOCO AUTOPEL ganhou "central de compras".
+
+**Conferência:**
+- só a aba nova difere;
+- o filtro da VF está igual;
+- macro: 390/390;
+- o MAPA estava fechado e sem mudança desde a gravação da Nissei.
+
+**Dados locais:** `dados/contatos_2311/decisores_0712/total_0812.tsv`.
+
+**Lição:** em rede associativa, procurar a **central de compras ou cooperativa** da rede (Coopertotal, Febrafar…). É lá
+que estão os compradores, e não nas lojas.
