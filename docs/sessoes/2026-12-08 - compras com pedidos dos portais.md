@@ -55,10 +55,27 @@ AU, AW, AY, CJ, CK, CL, as dinâmicas, a PLANO de AÇAO e a tabela de acompanham
 - Conferência: só as fórmulas de BF e BJ mudaram; fora de dinâmica e fórmula, só as anotações mudaram de linha; 46 abas,
   67 dinâmicas, larguras e alturas iguais; abre no Excel.
 
-## Pendente
-- Na versão nova, os textos explicativos (LEIA-ME COMPRAS e rodapé da PROGRAMACAO TRIMESTRE) ainda descrevem a conta sem
-  portais. (A contagem de Marcas e SKUs foi resolvida na 2ª parte.)
+## 3ª parte: revisão geral ("finalizou 100%? revise tudo")
+Refeito do zero, sobre cópia do arquivo atual:
+- uma única fórmula por coluna nas 4.279 linhas; recálculo independente (TOTVS + aba PEDIDOS PORTAIS) sem diferenças;
+- todas as dinâmicas que mostram a compra de 3 meses batem célula a célula com a Geral;
+- PLANO de AÇAO: 574 produtos, nenhum faltando, sobrando ou repetido; anotações ao lado do produto certo;
+- acompanhamento por comprador igual ao recálculo; nenhuma célula de erro nova; arquivo original sem alteração.
+
+Único problema achado: textos explicativos ainda descreviam a conta sem os portais. Corrigidos só no arquivo novo
+(`pedidos_portais_textos.ps1`):
+- LEIA-ME COMPRAS: linha nova "Pedidos dos portais (DH)" na calculadora (sem ela, um item mostrava "SOBRA: não comprar" e,
+  logo abaixo, compra); fórmulas do trimestre com os portais; exemplos sem sinal fixo no texto;
+- PROGRAMACAO TRIMESTRE: o "como ler" passa a citar os portais.
+- Conferência: só essas duas abas mudaram; 46 abas, 67 dinâmicas, larguras e alturas iguais; abre no Excel.
+
+## Avisos dados ao usuário
+- Os dias anteriores do acompanhamento (digitados) são sem os portais: não comparar direto com hoje.
+- A tabela de acompanhamento tem lista fixa de compradores e um deles, com 1 item, fica de fora (já era assim antes).
+- Continuam olhando só o "Comprar" do TOTVS (não são listas de compra): as dinâmicas pequenas da Planilha2, a aba de
+  ponto de pedido/inativação e as colunas AH, AI, AK, CF e CH.
 - As colunas da metodologia CLAUDE (CM em diante) não consideram os portais.
+- Anotações ao lado da PLANO de AÇAO não andam num "Atualizar Tudo" manual.
 
 ## Lições
 - No Excel em português daqui a função é `MÁXIMO`; nas explicações anteriores foi escrito `MÁX`.

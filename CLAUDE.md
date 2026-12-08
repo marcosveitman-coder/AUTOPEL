@@ -581,6 +581,8 @@ Armadilhas reais já vistas:
   - No Excel daqui a função é `MÁXIMO` (não `MÁX`).
   - **Mudou a conta de compra, conferir os filtros:** a PLANO de AÇAO filtra pela coluna auxiliar BJ e a contagem de SKUs
     pela BF, que olhavam o "Comprar." do TOTVS. Na versão dos portais olham a AT (`pedidos_portais_filtro.ps1`).
+  - **Mudou a conta, atualizar também os textos** (LEIA-ME COMPRAS com a calculadora e o "como ler" da PROGRAMACAO
+    TRIMESTRE): `pedidos_portais_textos.ps1`, uma vez por arquivo, depois dos outros dois.
   - **A PLANO de AÇAO tem anotações digitadas ao lado da dinâmica** (colunas R–V): ao mudar o filtro ou atualizar com
     produtos novos, elas ficam na linha antiga. O script as leva para o mesmo produto; depois de um "Atualizar Tudo" manual,
     avisar o usuário para conferir.
