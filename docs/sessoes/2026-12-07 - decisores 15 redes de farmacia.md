@@ -268,3 +268,38 @@ Ficaram de fora:
 
 **Lição:** em rede associativa, procurar a **central de compras ou cooperativa** da rede (Coopertotal, Febrafar…). É lá
 que estão os compradores, e não nas lojas.
+
+---
+
+## Parte 10 — aba da REDE D1000 (PROFARMA) (08/12/2026)
+
+**Pedido:** a mesma aba para a d1000, o varejo da Profarma (Drogasmil, Farmalife, Tamoio e Rosário). A busca foi pelo
+WebSearch com `allowed_domains: ["linkedin.com"]`, porque o Firecrawl estava sem crédito.
+
+**Resultado:** 11 pessoas, 5 já estavam na DECISORES. Rede com poucos perfis públicos com cargo legível.
+- **Diretoria (7):**
+  - CEO;
+  - presidente do conselho;
+  - diretor comercial;
+  - diretor de operações e expansão;
+  - CFO/COO do grupo, marcado [aproximado];
+  - diretor de TI do grupo;
+  - diretora financeira e de RI de 2023, sem perfil, a conferir.
+- Supply: 1 gerente e 1 coordenador.
+- 1 coordenador de operações.
+- 1 pessoa do time de marcas exclusivas, que negocia com fornecedores.
+
+**Saída de diretor:** o diretor comercial que estava na DECISORES 07.12.2026 publicou que **saiu da d1000**. Ficou fora
+da aba nova. **A linha dele na DECISORES não foi alterada**, e o usuário foi avisado.
+
+**Site de RI da d1000:** `ri.d1000varejofarma.com.br` não abre por curl nesta rede (código 000).
+
+**Entrega:** aba **REDE D1000 (PROFARMA)** no fim do MAPA (72 abas), com 11 linhas e 10 links.
+
+**Conferência:**
+- só a aba nova difere;
+- o filtro da VF está igual;
+- macro: 390/390;
+- o MAPA estava fechado e sem mudança desde a gravação da Drogaria Total.
+
+**Dados locais:** `dados/contatos_2311/decisores_0712/d1000_0812.tsv`.
