@@ -579,6 +579,11 @@ Armadilhas reais já vistas:
   - O "Comprar" do TOTVS/Power BI **não** considera os portais. **VendProt e Ped_Portais são informações distintas que se
     complementam** (confirmado pelo usuário em 08/12): descontar as duas está certo, não há contagem em dobro.
   - No Excel daqui a função é `MÁXIMO` (não `MÁX`).
+  - **Mudou a conta de compra, conferir os filtros:** a PLANO de AÇAO filtra pela coluna auxiliar BJ e a contagem de SKUs
+    pela BF, que olhavam o "Comprar." do TOTVS. Na versão dos portais olham a AT (`pedidos_portais_filtro.ps1`).
+  - **A PLANO de AÇAO tem anotações digitadas ao lado da dinâmica** (colunas R–V): ao mudar o filtro ou atualizar com
+    produtos novos, elas ficam na linha antiga. O script as leva para o mesmo produto; depois de um "Atualizar Tudo" manual,
+    avisar o usuário para conferir.
 
 ---
 

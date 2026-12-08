@@ -42,9 +42,22 @@ AU, AW, AY, CJ, CK, CL, as dinâmicas, a PLANO de AÇAO e a tabela de acompanham
 - **VendProt (coluna P) e Ped_Portais (coluna DH) são informações distintas que se complementam.** Não há contagem em dobro:
   a conta fica como foi gravada. (A dúvida surgiu porque em 28 SKUs os dois números são iguais.)
 
+## 2ª parte: o filtro escondia os produtos dos portais (aprovado pelo usuário)
+- A dinâmica da PLANO de AÇAO é filtrada pela coluna auxiliar "AUX plano de açao (comprar)", que olhava o "Comprar." do
+  TOTVS. 193 produtos com compra no mês vigente só por causa dos portais ficavam escondidos.
+- `pedidos_portais_filtro.ps1`: essa coluna (BJ) e a "AUX COMPRAR" (BF, contagem de SKUs do acompanhamento) passam a olhar
+  a compra do mês vigente (AT). A ruptura continua igual. Atualização em duas voltas (a lista de marcas da aba consultas
+  alimenta uma coluna da própria tabela).
+- **Anotações digitadas ao lado da dinâmica** (coluna T, 7) não andam com a atualização: o script as leva para a linha do
+  mesmo produto ou subtotal.
+- Resultado: PLANO de AÇAO de 381 para 574 produtos; o mês vigente dela passa a ser igual ao total da Geral. No
+  acompanhamento, Marcas 187 → 262 e SKUs 340 → 538; R$ e rupturas iguais.
+- Conferência: só as fórmulas de BF e BJ mudaram; fora de dinâmica e fórmula, só as anotações mudaram de linha; 46 abas,
+  67 dinâmicas, larguras e alturas iguais; abre no Excel.
+
 ## Pendente
 - Na versão nova, os textos explicativos (LEIA-ME COMPRAS e rodapé da PROGRAMACAO TRIMESTRE) ainda descrevem a conta sem
-  portais. A contagem de Marcas e SKUs do acompanhamento segue o Comprar do TOTVS (sem portais).
+  portais. (A contagem de Marcas e SKUs foi resolvida na 2ª parte.)
 - As colunas da metodologia CLAUDE (CM em diante) não consideram os portais.
 
 ## Lições
