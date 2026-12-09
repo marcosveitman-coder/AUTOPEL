@@ -38,3 +38,9 @@ Regras:
 - os sites de consulta de CNPJ (cnpj.biz, Serasa, Econodata) listam os mesmos homônimos e não desempatam;
 - o Firecrawl gasta 2 créditos por busca e o crédito diário acaba em ~45 buscas; o WebSearch não acha loja brasileira pequena;
 - sem crédito: `busca_bing.py` (Bing por script) sugere a cidade, mas acerta pouco (2 de 96). Revisar antes de aceitar.
+
+## Base que já tem CNPJ e sócios (08/12)
+`linkedin_lista_cnpj.py <base.xlsx> dados/li2_lista.json A Alta` → buscas → `LI_PREFIXO=li2 python li_passo.py '<achados>' ...`
+(grava `dados/li2_result.json`) → `grava_li2.py <base.xlsx> dados/li2_lista.json dados/li2_result.json dados/backup_li2`
+(colunas U–Z da aba "Leads + CNPJ"). Sem login no LinkedIn: WebSearch com `allowed_domains: ["linkedin.com"]`, pelo nome
+da loja; conferir a razão social quando a loja tem nome de marca famosa (pode ser revendedor).
