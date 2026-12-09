@@ -513,3 +513,27 @@ backup. Conferência: 15 outras abas comparadas célula a célula (0 diferenças
 - Rodar o `decisores_aba_rede.ps1` em lote numa só chamada travou uma vez no fim do salvamento de uma aba (Excel parado sem erro).
   Rodar com `Start-Process` e tempo limite, e encerrar só o Excel desse lote (o usuário pode ter outro aberto).
 - Os datalegion/summary às vezes trazem datas futuras ("dezembro de 2026" como data de carga): ignorar.
+
+---
+
+## Parte 17 — mais contatos da DROGARIA TOTAL pelo Firecrawl (09/12/2026)
+
+**Pedido:** trazer mais contatos da rede Drogaria Total pelo Firecrawl e pôr na aba DROGARIA TOTAL.
+
+**Método:** 3 buscas `site:br.linkedin.com/in` (Coopertotal; Grupo Total + cargos; compras, logística e marketing). Depois, a
+leitura do perfil de cada candidato pelo Firecrawl, para ver cargo e empresa atuais. A leitura de perfil quase não gasta crédito
+(fonte "datalegion"); a busca gasta 4 créditos. Os créditos acabaram na 4ª busca, porque a conferência das 9h30 usou quase tudo.
+
+**Resultado:** a aba foi de 12 para 21 pessoas, todas com conferência pelo Firecrawl.
+- Entraram 10: 1 de diretoria, 4 de gerência, 3 de coordenação e 2 de compras/logística.
+- Saiu 1: a compradora da central de compras foi para outra empresa em mar/2026. Ela usava outro perfil no LinkedIn, e quem
+  apontou a mudança foi a busca.
+- Ficaram de fora operadores de estoque, farmacêuticos de loja e donos de lojas associadas.
+
+**Gravação:**
+- só depois que a tarefa agendada terminou de trocar o MAPA;
+- `decisores_aba_rede.ps1 -Tipo ... -Substituir`.
+Conferência: só a aba mudou, o filtro da VF está igual e a macro passou (390/390).
+
+**Lição:** pessoa que troca de emprego pode abrir um perfil novo no LinkedIn. Conferir o link antigo não basta: buscar também
+pelo nome + empresa.
