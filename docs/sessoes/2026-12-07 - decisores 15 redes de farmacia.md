@@ -485,3 +485,31 @@ ele, a coluna some.
 - macro: 390/390.
 
 **Lição:** no PowerShell, `$arr[$i, $x - 1]` é lido como `($i, $x) - 1` e dá erro de `op_Subtraction`. Usar `$arr[$i, ($x - 1)]`.
+
+
+## Parte 16 — conferência das pessoas "NÃO CONFIRMADO" pelo Firecrawl (09/12/2026, tarefa agendada)
+
+(A tarefa pedia "Parte 15", mas esse número já estava em uso; esta é a seguinte.)
+
+**O que foi feito:** as 37 pessoas que ainda estavam como "NÃO CONFIRMADO" (13 redes) foram conferidas. As 27 com link foram
+lidas com `firecrawl_scrape` (formato `summary`, que na maioria dos casos custa 0 crédito; 5 caíram no provedor pago, 10 créditos
+cada). As 10 sem link foram buscadas com `firecrawl_search` (2 créditos cada).
+
+**Resultado:** 30 confirmadas, 1 removida, 6 mantidas como "NÃO CONFIRMADO".
+- Confirmadas por rede: Drogaria Total 6, d1000 2, Venancio 1, Drogão Super 2, Farma Ponte 1, Lojas Rede 2, Minas Brasil 2,
+  Moderna 2, A Nossa Drogaria 2, Redepharma 1, Santa Lúcia 3, Tapajós 2, Vale Verde 4.
+- Removida: 1 (Redepharma; o perfil mostra cargo administrativo, não de compras).
+- Mantidas: Farma Ponte 2, A Nossa Drogaria 1, Santa Lúcia 2, Vale Verde 1 (empregador atual do perfil não ficou claro,
+  perfil com dados incoerentes, post de despedida da empresa ou só cadastro de terceiros).
+- Ajustes de cargo/nível em 7 confirmadas (cargo atual diferente do que estava na aba) e 4 links novos.
+
+**Gravação:** as 13 abas com mudança foram regravadas numa cópia com `decisores_aba_rede.ps1 -Substituir -Tipo` (a coluna
+"TIPO DA REDE" foi mantida) e a cópia substituiu o MAPA depois de backup e de conferir que o arquivo estava fechado e igual ao
+backup. Conferência: 15 outras abas comparadas célula a célula (0 diferenças), autoFilter da "Alessandra Dayan VF" igual, macro 390/390 OK.
+
+**Lições:**
+- O Firecrawl `scrape` com `formats: ["summary"]` de perfil do LinkedIn devolve cargo e empresa atuais de forma compacta e quase sempre
+  grátis; o markdown completo custa 10 créditos e tem ~4 mil tokens por perfil.
+- Rodar o `decisores_aba_rede.ps1` em lote numa só chamada travou uma vez no fim do salvamento de uma aba (Excel parado sem erro).
+  Rodar com `Start-Process` e tempo limite, e encerrar só o Excel desse lote (o usuário pode ter outro aberto).
+- Os datalegion/summary às vezes trazem datas futuras ("dezembro de 2026" como data de carga): ignorar.
