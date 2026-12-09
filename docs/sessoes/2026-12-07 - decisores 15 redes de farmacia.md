@@ -456,3 +456,32 @@ da VF está igual e a macro passou (390/390).
 
 **Lição:** para checar acento numa célula, ver o código do caractere e não o que o terminal mostra (o console do Git Bash não mostra
 o "Ã").
+
+---
+
+## Parte 15 — coluna "TIPO DA REDE" nas 15 abas (08/12/2026, noite)
+
+**Pedido:** distinguir, em cada aba de decisores, se a rede é de lojas próprias, franquia ou associação/cooperativa.
+
+**Fontes:**
+- coluna TIPO e contagem na Receita (estabelecimentos nas raízes da rede) da aba "FARMACIA VF";
+- notícias;
+- para 2 redes fora da VF, a contagem na cópia local da Receita (estabelecimentos ativos da raiz, ~4 min para varrer os 10 zips).
+
+**Resultado:**
+- 12 redes de lojas próprias;
+- 1 associação/cooperativa (rede associativa com central de compras);
+- 1 mista: bandeiras próprias e uma bandeira franqueada desde 2021;
+- 1 marcada como "a conferir": a rede de perfumaria tem só 11 lojas ativas no CNPJ principal contra ~80 anunciadas, e o resto está
+  em outros CNPJs. Não achamos menção a franquia.
+
+**Script:** `decisores_aba_rede.ps1` ganhou `-Tipo "texto"`. A coluna "TIPO DA REDE" vira a última e se repete em todas as linhas
+(para o filtro). Os textos ficam no `lote_0812/tipos.tsv` (local). **Ao regravar uma aba com `-Substituir`, passar o `-Tipo`**: sem
+ele, a coluna some.
+
+**Conferência:**
+- só as 15 abas mudaram;
+- o filtro da VF está igual;
+- macro: 390/390.
+
+**Lição:** no PowerShell, `$arr[$i, $x - 1]` é lido como `($i, $x) - 1` e dá erro de `op_Subtraction`. Usar `$arr[$i, ($x - 1)]`.

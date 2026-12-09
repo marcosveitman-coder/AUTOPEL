@@ -1,16 +1,20 @@
 ﻿# Cria uma aba com os decisores de UMA rede (lista do TSV) no fim de uma CÓPIA do MAPA, pelo Excel (08/12/2026).
 # TSV (UTF-8, com cabeçalho): nivel | nome | cargo | link | fonte | ja_no_mapa (sim/nao) [| conferencia]
 # A 7ª coluna (opcional) vira a coluna H "CONFERÊNCIA DA EMPRESA ATUAL" (buscador/Jina, 08/12).
+# -Tipo "texto" (opcional, 08/12): última coluna "TIPO DA REDE" (lojas próprias / franquia / associação ou cooperativa),
+#   repetida em todas as linhas para aparecer no filtro.
 # -Substituir: se a aba já existe, limpa e regrava no mesmo lugar (senão, para com erro).
 # Ordem e cor por nível: diretoria, gerencia, coordenacao, compradores. Coluna "FOCO AUTOPEL" marca quem compra
 # suprimentos / não medicamentos / logística (quem decide bobina, etiqueta e embalagem).
 # Uso: powershell -File decisores_aba_rede.ps1 -Copia <MAPA copia.xlsm> -Lista <rede.tsv> -Aba "DROGAL" -Rede "REDE DROGAL" -Data "08/12/2026"
-param([string]$Copia, [string]$Lista, [string]$Aba, [string]$Rede, [string]$Data, [switch]$Substituir)
+param([string]$Copia, [string]$Lista, [string]$Aba, [string]$Rede, [string]$Data, [string]$Tipo = '', [switch]$Substituir)
 $ErrorActionPreference = 'Stop'
 $linhas = @(Get-Content -LiteralPath $Lista -Encoding UTF8 | Where-Object { $_ -ne '' } | Select-Object -Skip 1)
 $nLin = $linhas.Count
 $temConf = ($linhas[0].Split("`t").Count -ge 7)
 $nCol = if ($temConf) { 8 } else { 7 }
+$cTipo = 0
+if ($Tipo -ne '') { $nCol++; $cTipo = $nCol }
 $rotulo = @{ 'diretoria' = 'DIRETORIA'; 'gerencia' = 'GERÊNCIA'; 'coordenacao' = 'COORDENAÇÃO'; 'compradores' = 'COMPRADORES' }
 $cor = @{ 'diretoria' = 0xC6E0B4; 'gerencia' = 0xBDD7EE; 'coordenacao' = 0xFFE699; 'compradores' = 0xE2E2E2 }  # BGR
 $foco = 'suprimentos|não medicamento|nao medicamento|logística|logistica|despesas|indiretas|supply|central de compras'
@@ -38,6 +42,7 @@ try {
   $ws.Range('A3').Value2 = 'FOCO AUTOPEL = compra suprimentos, não medicamentos ou cuida da logística (quem decide bobinas, etiquetas e embalagens). JÁ NA DECISORES = a pessoa já está na aba DECISORES 07.12.2026.'
   $cab = @('NÍVEL', 'NOME', 'CARGO', 'LINKEDIN', 'FOCO AUTOPEL', 'JÁ NA DECISORES', 'FONTE', 'CONFERÊNCIA DA EMPRESA ATUAL')
   if ($temConf) { $ws.Range('A4').Value2 = "CONFERÊNCIA = em $Data, a empresa atual de cada pessoa foi conferida no buscador (trecho do perfil ou notícia) ou no Jina. NÃO CONFIRMADO = não achamos prova de que a pessoa segue na rede." }
+  if ($cTipo) { $cab = @($cab[0..($cTipo - 2)]) + @('TIPO DA REDE') }
   for ($c = 0; $c -lt $nCol; $c++) { $ws.Cells.Item(5, $c + 1).Value2 = $cab[$c] }
 
   $arr = New-Object 'object[,]' $nLin, $nCol
@@ -52,6 +57,7 @@ try {
     $arr[$i, 5] = if ($p[5] -eq 'sim') { 'SIM' } else { '' }
     $arr[$i, 6] = $p[4]
     if ($temConf) { $arr[$i, 7] = $p[6] }
+    if ($cTipo) { $arr[$i, ($cTipo - 1)] = $Tipo }
   }
   $dados = $ws.Range($ws.Cells.Item(6, 1), $ws.Cells.Item(5 + $nLin, $nCol))
   $dados.Value = $arr
@@ -94,7 +100,9 @@ try {
     }
   }
   $larg = @(14, 28, 44, 58, 10, 12, 34, 44)
+  if ($cTipo) { $larg = @($larg[0..($cTipo - 2)]) + @(40) }
   for ($c = 0; $c -lt $nCol; $c++) { $ws.Columns.Item($c + 1).ColumnWidth = $larg[$c] }
+  if ($cTipo) { $ct = $ws.Range($ws.Cells.Item(6, $cTipo), $ws.Cells.Item(5 + $nLin, $cTipo)); $ct.Interior.Color = 0xF2F2F2; $ct.Font.Bold = $true }
   [void]$ws.Range($ws.Cells.Item(5, 1), $ws.Cells.Item(5 + $nLin, $nCol)).AutoFilter()
   $ws.Activate()
   $xl.ActiveWindow.SplitRow = 0; $xl.ActiveWindow.SplitColumn = 0
