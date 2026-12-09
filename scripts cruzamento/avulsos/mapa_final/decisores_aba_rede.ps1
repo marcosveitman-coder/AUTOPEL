@@ -29,9 +29,11 @@ try {
   if ($ws -and -not $Substituir) { throw "A aba '$Aba' já existe (use -Substituir para regravar)" }
   $ativa = $wb.ActiveSheet.Name
   if ($ws) {
-    if ($ws.AutoFilterMode) { $ws.AutoFilterMode = $false }
+    $ws.Activate()
+    # 09/12: depois de o usuário salvar o arquivo, "AutoFilterMode = false" passou a dar erro; o AutoFilter() liga/desliga
+    if ($ws.AutoFilterMode) { try { $ws.AutoFilterMode = $false } catch { [void]$ws.AutoFilter.Range.AutoFilter() } }
     $ws.Hyperlinks.Delete(); $ws.Cells.Clear()
-    $ws.Activate(); $xl.ActiveWindow.FreezePanes = $false
+    $xl.ActiveWindow.FreezePanes = $false
   } else {
     $ws = $wb.Worksheets.Add([Type]::Missing, $wb.Worksheets.Item($wb.Worksheets.Count))
     $ws.Name = $Aba

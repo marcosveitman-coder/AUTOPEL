@@ -537,3 +537,51 @@ Conferência: só a aba mudou, o filtro da VF está igual e a macro passou (390/
 
 **Lição:** pessoa que troca de emprego pode abrir um perfil novo no LinkedIn. Conferir o link antigo não basta: buscar também
 pelo nome + empresa.
+
+---
+
+## Parte 18 — enriquecer a lista: caminhos 1, 2 e 3 (09/12/2026)
+
+**Pedido:** "o que podemos fazer para enriquecer a lista e achar mais contatos?". Foram propostos 5 caminhos e o usuário
+pediu os caminhos 1, 2 e 3 na hora.
+
+**Caminho 2 — e-mail pelo Apollo: não dá no plano gratuito.**
+- O usuário aprovou gastar até 75 créditos: os 36 de diretoria e os 39 compradores com LinkedIn das 15 redes.
+- O Apollo recusou o enriquecimento, tanto em lote quanto um por um: "People Enrichment needs a paid Apollo plan". Nenhum
+  crédito foi gasto.
+- Os 80 "lead credits" do plano Free não servem para revelar e-mail pela automação. O Apollo também tem 0 crédito de telefone.
+- O Lusha está no plano free, com 4 créditos (1 por e-mail, 5 por telefone).
+- **Lição:** antes de prometer e-mail ou telefone, testar 1 enriquecimento. Saldo de créditos não quer dizer que a função existe.
+
+**Caminho 1 — busca por empresa e cargo.**
+- O Firecrawl (busca `harvestapi/linkedin/search-profiles`, até 2 créditos por página) estava sem créditos até 10/12, e o
+  caminho ficou para amanhã.
+- Hoje foi feito pelo buscador gratuito (WebSearch com `allowed_domains: linkedin.com`), com uma busca de compras/suprimentos
+  por rede.
+- **Quase tudo o que apareceu já estava nas listas.** Para dados públicos, as listas estão perto do limite.
+- Entraram 3 pessoas: uma gerente regional de operações (Moderna), um gerente de CRM (Redepharma) e uma pessoa de suprimentos
+  (Santa Lúcia).
+- Saiu a gerente de compras da Santa Lúcia, que estava como NÃO CONFIRMADO: uma publicação de despedida mostra que ela saiu.
+
+**Caminho 3 — lojas associadas da Drogaria Total pela Receita.**
+- `associadas_rede.py` lista os estabelecimentos ativos com CNAE de farmácia e a bandeira no nome fantasia ou na razão social,
+  mais a cooperativa. Leva cerca de 7 min.
+- Resultado: 154 lojas de 137 empresas, sendo 135 em SP. A rede diz ter mais de 600 associadas: a maioria usa na Receita o nome
+  do dono e não aparece pela bandeira.
+- Os sócios vêm do QSA, pela BrasilAPI (`socios_receita_qsa.py`). A tabela é montada por `associadas_tabela.py` e a aba é
+  gravada por `aba_de_tsv.ps1`, que é genérico (TSV → aba no layout das abas de decisores).
+
+**Gravação (09/12, fim da tarde):**
+- Abas DROGARIA MODERNA, REDEPHARMA e FARMACIA SANTA LUCIA regravadas com as listas novas.
+- Aba nova **TOTAL ASSOCIADAS**, logo depois da DROGARIA TOTAL: 154 lojas, sócios do QSA (decisor em 147) e o e-mail da Receita.
+  A coluna ATENÇÃO marca as lojas fora de SP, que podem ser homônimas.
+- Conferência: só essas abas mudaram, o filtro da VF está igual e a macro passou (390/390).
+- O MAPA tinha sido salvo pelo usuário às 16h27, sem mudar nenhuma célula; a gravação partiu dessa versão.
+
+**Armadilhas do Excel pelo COM (09/12):**
+- Criar aba "depois da última" derrubou o Excel (RPC 0x800706BE). O `aba_de_tsv.ps1` ganhou o `-Depois "ABA"`.
+- `$ref = if (...) { $wb.Worksheets.Item(...) }` faz o PowerShell desmontar o objeto, e o `Worksheets.Add` criou 15 abas vazias
+  ("Planilha2…16"). Passar o `Worksheets.Item(nome)` direto no `Add`, com Count = 1. O `difere.py` pegou as abas a mais.
+- `AutoFilterMode = $false` passou a dar erro numa aba com filtro; no erro, usar `AutoFilter.Range.AutoFilter()` (liga/desliga).
+
+**Pendente:** caminho 1 com o Firecrawl (`harvestapi/linkedin/search-profiles`) quando os créditos voltarem (10/12, ~9h).
