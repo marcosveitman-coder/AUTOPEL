@@ -44,3 +44,8 @@ Regras:
 (grava `dados/li2_result.json`) → `grava_li2.py <base.xlsx> dados/li2_lista.json dados/li2_result.json dados/backup_li2`
 (colunas U–Z da aba "Leads + CNPJ"). Sem login no LinkedIn: WebSearch com `allowed_domains: ["linkedin.com"]`, pelo nome
 da loja; conferir a razão social quando a loja tem nome de marca famosa (pode ser revendedor).
+
+**2ª passada pelo Firecrawl (10/12):** `firecrawl_search` com `site:linkedin.com/in "<loja>" OR "<sócio>"`, limit 5
+(2 créditos por busca com resultado; vazia não cobra). Fila em `dados/li3_fila.json` (A/Alta sem perfil, sem lojas com nome
+de marca famosa, por receita estimada) e feitas em `dados/li3_feitos.json`. Rende ~1 loja a cada 10 buscas. Perfil de
+representante, distribuidor ou empresa homônima de outra cidade não vale (Nutry Minas, Pozze, Beleza Brasileira).
