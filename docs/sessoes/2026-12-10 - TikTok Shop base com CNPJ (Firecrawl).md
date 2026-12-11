@@ -41,3 +41,16 @@ Firecrawl busca páginas públicas indexadas. Escopo escolhido: prioridade A + c
   estrangeiro muito comum; resultado esperado nulo. Ficam em `li3_fila.json` − `li3_feitos.json`.
 - Gravação conferida: só `sheet3.xml` mudou, A–T iguais ao backup de 11/12.
 - Lição: agrupar lojas com OR na mesma busca rende igual e gasta 3–4× menos créditos.
+
+## 11/12 (tarde) — nomes do QSA para a base inteira
+- O usuário achou fraco o resultado (poucos links). Explicado: só 281 lojas (A/Alta) tinham sido pesquisadas e loja
+  MEI de moda quase não tem LinkedIn indexado no Google.
+- Pedido 2: nome do CEO/diretor pelo QSA para todas as lojas. `linkedin_lista_cnpj.py <base> dados/li4_lista.json
+  A,B,C Alta,Média,Baixa` (3.129 de 3.169 lojas; 40 sem nome utilizável) → `grava_li2.py` com a li4. Resultado:
+  nome do CEO em 2.670 linhas (antes 256), diretor em 687; links inalterados (13 CEO, 7 dir, 10 ger).
+  Conferido: só `sheet3.xml` mudou, A–T iguais, nenhuma célula de U–Z perdeu valor, Excel abre.
+  Lojas de confiança Baixa podem ter o sócio de outra empresa (a coluna de confiança fica na planilha).
+- Pedido 1 (teste da busca interna de pessoas do LinkedIn, HarvestAPI `linkedin/search-profiles` pelo Firecrawl,
+  ~2 créditos por busca): **não rodou** — créditos do dia esgotados (HTTP 402). 20 lojas de teste (todas negativas no
+  Google) em `dados/li5_teste.json`. O agendamento automático foi bloqueado pela permissão; rodar quando o usuário pedir,
+  depois que os créditos renovarem (~09:00).
