@@ -30,3 +30,14 @@ Firecrawl busca páginas públicas indexadas. Escopo escolhido: prioridade A + c
 ## Lições
 - Loja pequena de moda quase não tem perfil no LinkedIn; acerta mais loja com marca própria e equipe (cosméticos, casa).
 - Busca vazia não cobra crédito: nomes raros podem ir sozinhos, sem OR.
+
+## Continuação em 11/12 (fila finalizada a pedido do usuário)
+- A tarefa agendada diária foi **pausada** (o usuário pediu para terminar a lista na hora).
+- Mais 176 lojas pesquisadas, com buscas agrupadas (3–4 lojas por busca com OR; busca vazia não cobra). ~100 créditos.
+- +9 lojas com perfil: agora **27 lojas** com link (13 CEO, 7 diretor, 10 gerente) das 281 do escopo.
+  Três aceitas pelo sócio do QSA com perfil de outra empresa ou cargo genérico ficaram com o cargo marcado "conferir"
+  ou "sócio no QSA".
+- **Sem busca: 24 lojas** de nome genérico (ex.: uma palavra comum, "Modas <nome>", franquia) e sócios com nome
+  estrangeiro muito comum; resultado esperado nulo. Ficam em `li3_fila.json` − `li3_feitos.json`.
+- Gravação conferida: só `sheet3.xml` mudou, A–T iguais ao backup de 11/12.
+- Lição: agrupar lojas com OR na mesma busca rende igual e gasta 3–4× menos créditos.
