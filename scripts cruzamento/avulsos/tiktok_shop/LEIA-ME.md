@@ -49,3 +49,9 @@ da loja; conferir a razão social quando a loja tem nome de marca famosa (pode s
 (2 créditos por busca com resultado; vazia não cobra). Fila em `dados/li3_fila.json` (A/Alta sem perfil, sem lojas com nome
 de marca famosa, por receita estimada) e feitas em `dados/li3_feitos.json`. Rende ~1 loja a cada 10 buscas. Perfil de
 representante, distribuidor ou empresa homônima de outra cidade não vale (Nutry Minas, Pozze, Beleza Brasileira).
+
+**Contatos para chegar rápido (11/12):** `contatos_receita.py <base> dados/contatos_receita.json` (varre os
+Estabelecimentos da cópia local da Receita pelo CNPJ: e-mail e até 3 telefones, ~5 min) → `grava_contatos.py <base>
+dados/contatos_receita.json`: Q telefone e R e-mail só onde estavam vazios; AA WhatsApp (link wa.me dos celulares),
+AB TikTok (link do perfil), AC aviso de e-mail com cara de contador/escritório (o e-mail da Receita é declarado e
+muitas vezes é do contador).

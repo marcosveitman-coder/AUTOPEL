@@ -54,3 +54,10 @@ Firecrawl busca páginas públicas indexadas. Escopo escolhido: prioridade A + c
   ~2 créditos por busca): **não rodou** — créditos do dia esgotados (HTTP 402). 20 lojas de teste (todas negativas no
   Google) em `dados/li5_teste.json`. O agendamento automático foi bloqueado pela permissão; rodar quando o usuário pedir,
   depois que os créditos renovarem (~09:00).
+
+## 11/12 (fim) — contatos diretos
+- Pedido: enriquecer para chegar rápido nas pessoas. A coluna "E-mail Receita" estava vazia nas 3.169 lojas.
+- `contatos_receita.py` (cópia local da Receita, 2026-10): 2.934 de 3.031 CNPJs achados, 2.594 com e-mail.
+- `grava_contatos.py`: e-mail em 2.696 linhas (R), telefone em mais 439 (Q, só vazias), WhatsApp clicável em 1.799 (AA),
+  link do TikTok em 1.811 (AB), 398 e-mails marcados como provável contador (AC).
+- Conferido: só `sheet3.xml` mudou; nenhuma célula fora de Q/R/AA–AC mudou; Q/R já preenchidas intactas; Excel abre.
