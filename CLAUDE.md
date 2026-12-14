@@ -87,6 +87,13 @@ Fontes de dados fora desta pasta (só leitura):
   `%TEMP%\cruzamento_supermercados\agg\*.pkl` (por raiz de CNPJ, por cliente+UF, por produto+UF). Reaproveitar o
   cache em vez de reler.
 - Quando o pedido for "2019 até 2026", pular o pkl de 2018.
+- **A pasta `Legacy\` dos RELATORIOS TOTVS fica só na nuvem** (o OneDrive baixa ~700 MB e a leitura trava) e as de 2026 são
+  parciais: ler as cópias locais `fat AAAA.N.xlsx` desta pasta. Última nota por cliente + loja: `avulsos/status_autopel/ultima_nota_loja.py`.
+- **Lista de redes → uma linha por cadastro (código + loja)** no layout do Ultimo faturamento: `status_autopel/base_final_lojas.py`
+  → `grava_base_final.ps1` (14/12). Não abrir "todas as lojas do código": há código reaproveitado por outra empresa.
+  Certeza de L/M: `certeza_base_final.py` (nota por loja, CNPJ e raiz em todas as fontes + nome da rede no produto e no
+  cadastro) e `produto_rede_bases.py`; vínculos aceitos à mão em `dados/base_final_extras.json` (local). Nome fantasia pode
+  ser de empresa antiga do código: conferir o CNPJ na Receita.
 - **IRTT (Ranking-Top300-IRTT.xlsx):** venda e lojas vêm com o ponto de milhar lido como decimal (120,6 = R$ 120.600 mi;
   1,007 = 1.007 lojas). Valores abaixo de R$ 50 mi são dado não divulgado. Os números são de 2024 por grupo, não por bandeira.
 - **`fat 2025.2.xlsx`: a aba Planilha1 é cópia exata de dezembro/2025 da Listagem.** Somar as duas dobra dezembro.
@@ -386,6 +393,13 @@ Armadilhas reais já vistas:
   nível (CEO, diretoria, gerência, coordenação), feita com `decisores_mapa.py` → `decisores_grava.ps1`. Complemento de 08/12 pelas
   redes visíveis num filtro da VF: `decisores_mapa.py` com o TSV de redes → `decisores_anexa.ps1` (acrescenta no fim da aba; o filtro
   da VF não se mexe). Aba de **uma** rede (ex.: DROGAL, 08/12): `decisores_aba_rede.ps1` com o TSV nivel|nome|cargo|link|fonte|ja_no_mapa. Conferir a empresa atual de cada pessoa (coluna opcional `conferencia` → H; `-Substituir` regrava a aba) pelo buscador, uma busca por nome + rede: o **Jina Reader** (`r.jina.ai`) só lê o 1º perfil do LinkedIn e depois cai no login (08/12).
+  Melhor (14/12): `firecrawl_scrape` do perfil com `formats: ["summary"]` (quase sempre 0 crédito) diz o cargo e a empresa
+  **de hoje**; o trecho do buscador mostra experiência antiga como atual. Depois de gravar abas pelo Excel, conferir com
+  `mapa_final/difere_abas.py ORIGINAL COPIA` (abas antigas célula a célula, filtro e ocultas da VF, macro, dinâmicas).
+  **A VF filtrada esconde redes**: antes de dizer que uma rede "não está no MAPA", olhar as linhas ocultas.
+  **Ampliar decisores de uma rede grande** (14/12): `people_company_search` do Firecrawl com o domínio da rede e cargos
+  específicos ("gerente de compras", "compras indiretas", "gerente de centro de distribuição"; ~1 crédito por pessoa),
+  depois tirar quem já está na aba e regravar com `decisores_aba_rede.ps1 -Substituir`. O Jina não serve (login/chave).
 - **Contatos dentro do MAPA** (23/11; `contatos_mapa.py` → `grava_contatos.ps1`): Alessandra Dayan VF P:AD (5 cargos × Nome/
   LinkedIn/Cargo, cabeçalho do usuário em P7:AD8, filtro mantido) e AB:AP nas ESTACIONAMENTO/POSTOS FINAL (cabeçalho copiado
   da VF para AB5:AP6). Sem arquivo e sem aba novos (pedido do usuário).
@@ -601,6 +615,10 @@ Armadilhas reais já vistas:
   Salvar a transcrição **fora** de `Bases Claude` (é `.txt` e entraria no git). Se o PC desligar, retomar com `--inicio`.
 
 ## 🎞️ Fotos, vídeos e apresentações (29/10/2026)
+
+- **Paleta Autopel** (11/12): ciano 0290B7, turquesa 0682A5, médio 077B9D, petróleo 0D647F, títulos 115E7D, cinza 7D7D7D,
+  branco. Atalhos: `/paleta-autopel` (skill de usuário) e cores de tema "Autopel" no Office (14/12). Slides novos num deck
+  existente: pptxgenjs na paleta + `avulsos/apresentacoes/insere_slides.ps1` (PowerPoint COM).
 
 - Aqui não há ffmpeg, Pillow, OpenCV nem python-pptx.
   - **Fotos:** folha de contato numerada só com as fotos únicas (`avulsos/midia/folha_contato.ps1`, System.Drawing).

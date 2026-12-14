@@ -17,7 +17,8 @@ $cTipo = 0
 if ($Tipo -ne '') { $nCol++; $cTipo = $nCol }
 $rotulo = @{ 'diretoria' = 'DIRETORIA'; 'gerencia' = 'GERÊNCIA'; 'coordenacao' = 'COORDENAÇÃO'; 'compradores' = 'COMPRADORES' }
 $cor = @{ 'diretoria' = 0xC6E0B4; 'gerencia' = 0xBDD7EE; 'coordenacao' = 0xFFE699; 'compradores' = 0xE2E2E2 }  # BGR
-$foco = 'suprimentos|não medicamento|nao medicamento|logística|logistica|despesas|indiretas|supply|central de compras'
+# 14/12: + manutenção, facilities, almoxarifado, centro de distribuição e transporte (compram ou usam etiqueta, bobina e embalagem)
+$foco = 'suprimentos|não medicamento|nao medicamento|logística|logistica|despesas|indiretas|supply|central de compras|procurement|manutenção|manutencao|facilities|almoxarifado|centro de distribuição|transporte'
 
 $xl = New-Object -ComObject Excel.Application
 $xl.Visible = $false; $xl.DisplayAlerts = $false; $xl.EnableEvents = $false
@@ -40,10 +41,10 @@ try {
   }
 
   $ws.Range('A1').Value2 = "$Rede - COMPRADORES E DECISORES (pesquisa de $Data)"
-  $ws.Range('A2').Value2 = 'Fonte: busca pública de perfis do LinkedIn. O cargo foi lido no resumo do perfil: confirmar no LinkedIn antes da abordagem. Clique no link para abrir o perfil.'
+  $ws.Range('A2').Value2 = 'Fonte: busca pública de perfis do LinkedIn e base de pessoas por empresa (Firecrawl). O cargo foi lido no resumo do perfil ou na base: confirmar no LinkedIn antes da abordagem. Clique no link para abrir o perfil.'
   $ws.Range('A3').Value2 = 'FOCO AUTOPEL = compra suprimentos, não medicamentos ou cuida da logística (quem decide bobinas, etiquetas e embalagens). JÁ NA DECISORES = a pessoa já está na aba DECISORES 07.12.2026.'
   $cab = @('NÍVEL', 'NOME', 'CARGO', 'LINKEDIN', 'FOCO AUTOPEL', 'JÁ NA DECISORES', 'FONTE', 'CONFERÊNCIA DA EMPRESA ATUAL')
-  if ($temConf) { $ws.Range('A4').Value2 = "CONFERÊNCIA = em $Data, a empresa atual de cada pessoa foi conferida no buscador (trecho do perfil ou notícia) ou no Jina. NÃO CONFIRMADO = não achamos prova de que a pessoa segue na rede." }
+  if ($temConf) { $ws.Range('A4').Value2 = "CONFERÊNCIA = em $Data, a empresa atual de cada pessoa foi conferida no resumo do perfil (Firecrawl), no buscador ou na base de pessoas por empresa. NÃO CONFIRMADO = não achamos prova de que a pessoa segue na rede." }
   if ($cTipo) { $cab = @($cab[0..($cTipo - 2)]) + @('TIPO DA REDE') }
   for ($c = 0; $c -lt $nCol; $c++) { $ws.Cells.Item(5, $c + 1).Value2 = $cab[$c] }
 
