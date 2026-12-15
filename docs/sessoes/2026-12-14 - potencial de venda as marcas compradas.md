@@ -36,3 +36,8 @@ Falta:
 
 ## Como retomar
 Scripts e dados em `scripts cruzamento/avulsos/marcas_compras/` (ver LEIA-ME.md; `dados/` é local).
+
+## Firecrawl + Jina (15/12)
+- Pedido do usuário. Firecrawl acha a página de empresa no LinkedIn (2 créditos por busca, ~26 créditos no total); o Jina Reader lê a faixa de funcionários grátis.
+- Entraram 12 marcas (Multilaser, Alto Alegre, Knauf, Mundi, Supermax, Ouroppel, Incoterm, Tectape, Plastcor, Senhor Café, Rancheiro, Conde): 88 marcas com número. Várias buscas não acharam a página (Poliprint, KL Paper, Fatto, Fraterno, Total Tape, Morello, Inteligência).
+- Falta: repetir para as demais marcas com CNPJ sem número (~210), em lotes.

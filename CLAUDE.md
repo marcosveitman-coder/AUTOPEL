@@ -139,6 +139,7 @@ Fontes de dados fora desta pasta (só leitura):
   consultasocio.com) e conferir cada CNPJ na BrasilAPI.
 - **E-mail da Receita** é declarado pela empresa e pode ser de domínio inexistente. Conferir em
   `https://rdap.registro.br/domain/<domínio>` (404 = não registrado).
+- **Funcionários de uma empresa sem login** (15/12): `firecrawl_search` com `<empresa> site:linkedin.com/company` (2 créditos, `domainTools:false`) acha o endereço; depois `curl https://r.jina.ai/https://br.linkedin.com/company/<slug>` (Jina, grátis) traz "Tamanho da empresa" (faixa) e o nº de perfis. Pausa de 3 s entre chamadas. Conferir se a página é da empresa certa (ex.: Giglio aparece como serviços ambientais).
 - **Pesquisa completa de um cliente:** roteiro em `avulsos/pesquisa_cliente/LEIA-ME.md`. Instagram e Facebook não abrem
   nesta rede (curl 000; erro de certificado no navegador embutido) e o LinkedIn devolve 999: só os trechos dos buscadores.
 - **CNPJ pelo nome de loja online** (TikTok Shop, 27/11): só nome igual (também colado) + CNAE compatível com a categoria
