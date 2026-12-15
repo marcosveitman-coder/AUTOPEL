@@ -48,3 +48,7 @@ Scripts e dados em `scripts cruzamento/avulsos/marcas_compras/` (ver LEIA-ME.md;
 - Resultado: 153 das 297 marcas com CNPJ ficaram com faixa de funcionários (eram 110). A taxa de acerto cai: sobram marcas pequenas, sem página própria.
 - Descartados por ambiguidade: Polycart, Zoom, Artpel, Uniplastic, Plastman, Edipro, Archote, Leão (bebidas ≠ alimentos), Maxfix.
 - Falta: ~140 marcas com CNPJ sem número (as menores), 99 marcas não identificadas, grupos InBetta e Newell. Créditos pagos (Apollo/ZoomInfo/Lusha) continuam não autorizados.
+
+## Varredura grátis por endereço (15/12/2026)
+- `avulsos/marcas_compras/slugs_jina.py`: testa endereços de página do LinkedIn (marca, razão) via Jina Reader, sem créditos, ~45 min para 134 marcas. Só lista candidatos; conferir nome e UF à mão (muitos homônimos no exterior, ex.: "KL" na Dinamarca).
+- 13 marcas aceitas (nome e UF batendo); descartadas as de UF diferente (Totalplast SC × SP, Arqplast SP × RS, Moblioc RJ × SP, Poliprint AM × SP).
