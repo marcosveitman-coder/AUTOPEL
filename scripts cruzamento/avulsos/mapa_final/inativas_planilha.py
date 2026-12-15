@@ -4,14 +4,17 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter as L
 SAIDA = sys.argv[1]
 # opcional: contatos.tsv (local, fora do git) = nome | linkedin | email | fonte_email | principal(1/0)
-CONT = {}
+CONT = {}; NOVOS = []
 if len(sys.argv) > 2:
     for ln in list(open(sys.argv[2], encoding='utf-8'))[1:]:
         c = ln.rstrip('\n').split('\t')
         if len(c) >= 5: CONT[(c[0].strip().lower(), c[1].strip())] = dict(email=c[2], fonte=c[3], principal=c[4] == '1')
+        # pessoa nova achada na base de contatos (Apollo/Lusha): colunas extras rede_chave | cargo | nivel | foco(SIM/'')
+        if len(c) >= 9 and c[5]: NOVOS.append(dict(rede=c[5], nome=c[0].strip(), cargo=c[6], link=c[1].strip() or None, nivel=c[7], fontes='base de contatos (' + c[3] + ')', conf='', foco=c[8], confianca='CONFIRMADO (base de contatos)'))
 cont = lambda p: CONT.get((p['nome'].strip().lower(), (p['link'] or '').strip()), {})  # nome + link: há homônimos em redes diferentes
 alvo = pickle.load(open('alvo.pkl', 'rb')); pes = pickle.load(open('pessoas.pkl', 'rb'))
 pes = [p for p in pes if not p['nome'].lower().startswith('drogarias ')]
+pes += [n for n in NOVOS if n['rede'] in alvo and not any(p['nome'].lower() == n['nome'].lower() and p['rede'] == n['rede'] for p in pes)]
 for p in pes:
     p['cargo'] = re.sub(r'\s+', ' ', re.sub(r'\[[^\]]*\]', ' ', p['cargo'])).strip(' ;,-–')
     if p['nivel'] == 'OUTROS': p['nivel'] = 'COORDENAÇÃO / COMPRADOR'
@@ -95,7 +98,7 @@ wd.freeze_panes = 'H5'; wd.auto_filter.ref = f'A4:{L(len(cd))}{r}'
 if CONT:
     wt = wb.create_sheet('TABELA 32 REDES', 0)
     wt['A1'] = 'FARMÁCIAS INATIVAS E NÃO CLIENTES – PRINCIPAIS DECISORES, LINKEDIN E E-MAIL'; wt['A1'].font = fonte(size=14, bold=True, color=C['tit'])
-    wt['A2'] = 'Principais decisores por rede (direção e quem compra). ★ = foco Autopel. E-mail corporativo pelo Lusha (confiança A+, 15/12/2026); em branco = não achado (Apollo e ZoomInfo do plano atual não liberam e-mail). Lista completa na aba DECISORES.'
+    wt['A2'] = 'Principais decisores por rede (direção e quem compra). ★ = foco Autopel. E-mail corporativo pelo Lusha ou pelo Apollo (tela), 15/12/2026; em branco = não achado nessas bases (o ZoomInfo do plano atual não libera e-mail). Lista completa na aba DECISORES.'
     wt['A2'].font = fonte(size=8, color=C['cinza'])
     ct = ['Nº', 'REDE', 'UF', 'Nº DE LOJAS', 'STATUS AUTOPEL', 'ÚLTIMA COMPRA', 'NOME', 'CARGO', 'FOCO', 'LINKEDIN', 'E-MAIL']
     for j, c in enumerate(ct, 1):

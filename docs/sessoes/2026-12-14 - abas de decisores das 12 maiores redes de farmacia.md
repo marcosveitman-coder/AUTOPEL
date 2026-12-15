@@ -280,3 +280,14 @@ do git em `mapa_final/dados/inativas_contatos_1512.tsv`. A chave é nome + link 
 embutido, o botão "Access email" da busca de pessoas funciona: 1 crédito por e-mail achado, "No email" não cobra. O topo mostra
 um limite "Email enrichment N / 10". Teste: 1 sem e-mail, 1 e-mail verificado (CEO de uma rede) → **31 e-mails** na planilha.
 Pendente: o usuário decidir se usa os 9 restantes do limite nos decisores de compras sem e-mail.
+
+**Redes sem e-mail (15/12, pedido "não podemos ter 17 redes sem nenhum e-mail"):** busca rede a rede.
+- Apollo pela tela (limite 10/10 usado): e-mail de decisores já mapeados em 7 redes e de pessoas novas (achadas pela busca da
+  empresa no Apollo) em 2 redes. "No email" não cobra; a busca de pessoas por nome ou empresa é grátis.
+- Lusha: busca por nome/domínio de empresa com `existing_data_points: ["work_email"]` (uma rede grande ocupa a página toda:
+  usar `exclude.companies.domains`) + revelação de 2 e-mails. Sobraram 2 créditos.
+- ZoomInfo: sem e-mail no plano.
+- Resultado: 43 e-mails, **26 das 32 redes com pelo menos 1 e-mail**; 270 decisores (5 novos, marcados "base de contatos").
+- Sem e-mail em nenhuma das 3 bases: 6 redes pequenas/associativas. Próximas tentativas: limite do Apollo renovado e créditos
+  do Lusha do mês seguinte.
+- Script: `inativas_planilha.py` aceita no TSV de contatos as colunas extras rede | cargo | nível | foco para pessoa nova.
