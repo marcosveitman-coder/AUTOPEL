@@ -10,6 +10,7 @@ Rodar na ordem. Tudo que é dado fica em `dados/` (local, fora do git).
 2. `busca_rfb.py` — empresas da Receita cuja razão contém a chave de cada marca (`dados/mapa.py`), ~12 min.
 3. `busca_rfb2.py` — razões descobertas depois e nome fantasia igual à marca (`dados/extras.py`).
 4. `busca_rfb3.py` — razões de fornecedores e raízes avulsas que faltaram.
+4b. `forn_raizes.py CADASTRO.xlsx` — cruza os fornecedores com o cadastro de fornecedores do Protheus (CNPJ certo); somar as raízes a `RAIZES` em `dados/extras.py` e rodar o passo 4 de novo.
 5. `candidatos.py INI FIM [N]` e `q.py TEXTO | r:RAIZ` — revisar à mão.
 6. `dados/escolhas.py` — marca | raízes | confiança | funcionários | observação (decisão manual; tem CNPJ).
 7. `gera.py SAIDA.xlsx` — planilha final (variável `AUTOPEL_TOTVS` = pasta CSV dos relatórios TOTVS).

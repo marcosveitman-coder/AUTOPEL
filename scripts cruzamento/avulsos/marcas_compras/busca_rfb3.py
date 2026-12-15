@@ -12,7 +12,7 @@ CHAVES = ['CHIES PRODUTOS', 'MOINHOS UNIDOS', 'FLORA INDUSTRIAL', 'CAEBI TEXTIL'
           'GRUPO MULTI', 'CULLIGAN', 'TALGE', 'SWEDISH MATCH DO BRASIL', 'ELGIN', 'FK GRUPO',
           'SDB COMERCIAL', 'IMPAR ESTAMPARIA', 'SF COMERCIO DE PAPEIS', 'PIRATININGA']
 import extras
-RAIZES = getattr(extras, 'RAIZES', [])
+RAIZES = set(getattr(extras, 'RAIZES', []))
 RE = re.compile(r'\b(?:' + '|'.join(CHAVES) + r')\b')
 
 def emp(p):

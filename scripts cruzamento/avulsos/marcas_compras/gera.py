@@ -17,6 +17,7 @@ RECEITA = os.environ.get('AUTOPEL_RECEITA') or max(glob.glob(r'C:\dados_receita\
 TOTVS = os.environ['AUTOPEL_TOTVS']
 
 M = json.load(open('marcas.json', encoding='utf-8'))
+RF = json.load(open('res_forn.json', encoding='utf-8')) if os.path.exists('res_forn.json') else {}
 ESC = escolhas.carrega()
 fora = set(ESC) - set(M)
 assert not fora, fora
@@ -86,10 +87,29 @@ for marca, v in sorted(M.items(), key=lambda kv: (-kv[1]['media'], kv[0])):
     raizes = [r for r in e['raizes']]
     for r in raizes:
         assert r in E and r in S and S[r]['ativos'] and S[r]['matriz'], (marca, r)
+    forn_raizes = {c[:8] for f in RF.get(marca, []) for c in f[2] if len(c) == 14}
+    if raizes and e['conf'] in ('P', 'V') and set(raizes) & forn_raizes:
+        e = dict(e, conf='C', obs=(e['obs'] + '; ' if e['obs'] else '') + 'CNPJ confirmado: é fornecedor da marca no cadastro de fornecedores')
     lin = dict(marca=marca, media=v['media'], pct=v['media'] / total if total else 0,
                forn='; '.join(f[0] for f in v['forn'][:2]), conf=CONF[e['conf']], obs=e['obs'],
                func=e['func'], razao='', cnpj='', uf='', mun='', fil=None, ind=None, ufind='', porte='',
-               capital=None, outras='', cliente='')
+               capital=None, outras='', cliente='', fcnpj='', fuf='', verif='')
+    top = RF.get(marca) and RF[marca][0]
+    if top and top[2]:
+        lin['fcnpj'] = ' / '.join(fmt(c) if len(c) == 14 else c for c in top[2])
+        rz = top[2][0][:8]
+        if rz in S and S[rz]['matriz']:
+            lin['fuf'] = S[rz]['matriz'][3]
+    if e['conf'] in ('A', 'X'):
+        lin['verif'] = 'Não se aplica'
+    elif not raizes:
+        lin['verif'] = 'Dona da marca não identificada (fornecedor com CNPJ do cadastro)' if forn_raizes else 'Dona da marca não identificada'
+    elif set(raizes) & forn_raizes:
+        lin['verif'] = 'CNPJ confere com o fornecedor do cadastro'
+    elif forn_raizes:
+        lin['verif'] = 'Fornecedor é outra empresa (revenda/distribuidor); CNPJ da dona pela Receita'
+    else:
+        lin['verif'] = 'Fornecedor sem CNPJ no cadastro'
     if raizes:
         r0 = raizes[0]
         mz = S[r0]['matriz']
@@ -118,7 +138,9 @@ COLS = [('Nº', None, 6), ('Marca', 'marca', 24), ('Consumo médio mensal (R$)',
         ('Filiais ativas', 'fil', 9), ('Fábricas (estimativa)', 'ind', 11), ('UF das fábricas', 'ufind', 22),
         ('Funcionários no Brasil (fonte pública)', 'func', 40), ('Porte na Receita', 'porte', 22),
         ('Capital social (R$)', 'capital', 17), ('Confiança no CNPJ', 'conf', 15), ('Já é cliente Autopel?', 'cliente', 27),
-        ('Observação', 'obs', 46), ('Outras empresas somadas', 'outras', 50), ('Fornecedor nas compras', 'forn', 50)]
+        ('Observação', 'obs', 46), ('Outras empresas somadas', 'outras', 50), ('Fornecedor nas compras', 'forn', 50),
+        ('CNPJ do fornecedor (cadastro Protheus)', 'fcnpj', 34), ('UF do fornecedor', 'fuf', 9),
+        ('Conferência com o cadastro de fornecedores', 'verif', 44)]
 
 wb = openpyxl.Workbook()
 ws = wb.active
@@ -184,6 +206,8 @@ TEXTO = [
     ('Confirmado', 'O nome da marca é o da empresa, ou o fornecedor das compras é o próprio fabricante, ou a dona da marca é conhecida.'),
     ('Provável', 'Indício forte, sem prova de que a empresa é a dona da marca.'),
     ('Conferir', 'Indício fraco ou mais de uma possibilidade. Confirmar antes de usar.'),
+    ('CNPJ do fornecedor', 'CNPJ do primeiro fornecedor da marca nas compras, tirado do cadastro de fornecedores do Protheus (A2_CGC), que é chave numérica: certeza. Mais de um CNPJ = matriz e filiais cadastradas com o mesmo nome.'),
+    ('Conferência com o cadastro', 'Compara a raiz do CNPJ escolhida para a marca com os CNPJs dos fornecedores dessa marca. "Confere" = a empresa é fornecedora da marca (marca provável/conferir passou a Confirmado). "Fornecedor é outra empresa" = quem vende à Autopel é revenda ou distribuidor, e o CNPJ da dona vem da Receita.'),
     ('Já é cliente Autopel?', 'Informação extra, pela raiz do CNPJ no cadastro e no último faturamento do TOTVS. Não considera vendas a outras empresas do mesmo grupo que não foram somadas na linha.'),
 ]
 for a, b in TEXTO:

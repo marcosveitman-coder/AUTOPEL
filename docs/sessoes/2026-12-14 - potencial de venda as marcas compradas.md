@@ -52,3 +52,20 @@ Scripts e dados em `scripts cruzamento/avulsos/marcas_compras/` (ver LEIA-ME.md;
 ## Varredura grátis por endereço (15/12/2026)
 - `avulsos/marcas_compras/slugs_jina.py`: testa endereços de página do LinkedIn (marca, razão) via Jina Reader, sem créditos, ~45 min para 134 marcas. Só lista candidatos; conferir nome e UF à mão (muitos homônimos no exterior, ex.: "KL" na Dinamarca).
 - 13 marcas aceitas (nome e UF batendo); descartadas as de UF diferente (Totalplast SC × SP, Arqplast SP × RS, Moblioc RJ × SP, Poliprint AM × SP).
+
+## Revisão com o cadastro de fornecedores do Protheus (15/12/2026)
+
+Pedido: "revise o arquivo com base nesse anexo que tem todos os CNPJs (agora temos certeza, pois é um CNPJ)".
+Entrada: `Cadastros de Fornecedores.xlsx` (A2_COD, A2_NOME, A2_CGC; 13.366 linhas, 11.707 nomes; 534 nomes com mais de um CNPJ = matriz e filiais).
+
+- `forn_raizes.py` liga cada fornecedor das compras da marca ao cadastro pelo **nome normalizado**: 937 de 940 achados (3 com acento quebrado).
+  Grava `dados/res_forn.json` e as 513 raízes de CNPJ, que entram em `dados/extras.py` (RAIZES) para a 3ª busca na Receita (`busca_rfb3.py`, agora com `set`, ~6 min).
+- `gera.py` ganhou 3 colunas: CNPJ do fornecedor (cadastro), UF do fornecedor (Receita) e "Conferência com o cadastro de fornecedores".
+- Resultado da conferência: raiz escolhida = raiz de fornecedor da marca em 221 marcas; fornecedor é outra empresa (revenda/distribuidor, dona pela Receita) em 75;
+  dona não identificada em 107 (98 com fornecedor de CNPJ certo).
+- Marcas "Provável/Conferir" cuja raiz é fornecedora da marca passaram a **Confirmado** (automático no `gera.py`).
+- 7 marcas antes não identificadas ganharam dona (nome do fornecedor = marca, ou CNPJ do cadastro é o da empresa da marca).
+- Conflitos de mesmo nome com CNPJ diferente (3): uma marca passou a "Conferir"; nas outras duas a escolhida (fabricante) ficou, com aviso na observação.
+- Números: Confirmado 229 → 272; Não identificada 99 → 92; com CNPJ 297 → 304; com funcionários numéricos 166.
+
+Lição: o cadastro de fornecedores dá o CNPJ **de quem vende à Autopel**, que é a dona da marca só quando o fornecedor é o fabricante.
