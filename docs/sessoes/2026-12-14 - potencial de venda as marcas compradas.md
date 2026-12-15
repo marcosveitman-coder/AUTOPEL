@@ -25,7 +25,8 @@ Falta:
 1. funcionários: só 76 marcas têm número; o resto "não encontrado" ou vazio. Completar com Apollo/ZoomInfo/Lusha
    **só se o usuário autorizar o gasto de créditos**;
 2. as 99 marcas não identificadas (marcas pequenas, 4,3% do consumo): pesquisa à mão se o usuário quiser;
-3. conferir InBetta e Newell (grupos com várias empresas).
+3. funcionários grátis (15/12): só Multilaser (~5.000) e Alto Alegre (faixa >500) renderam; pequenas empresas não têm número público
+4. conferir InBetta e Newell (grupos com várias empresas).
 
 ## Regras usadas
 - Filiais = estabelecimentos ativos menos a matriz; fábricas = estabelecimentos ativos com CNAE industrial.
