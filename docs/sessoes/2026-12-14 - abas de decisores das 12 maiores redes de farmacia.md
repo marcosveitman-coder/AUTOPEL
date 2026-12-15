@@ -222,3 +222,33 @@ fora da apresentação e inserir as inativas / não clientes, com os decisores d
 - **Lição (PowerShell):** em modo de comando, `F $obj.Metodo(3) 'x'` não passa o resultado do método como argumento:
   guardar o objeto numa variável antes. `[ordered]@{}` como argumento de função deu "conversão não válida" no
   `Range().Value2`: gravar célula a célula.
+
+## Etapa 9 (15/12) — tabela só das farmácias inativas / não clientes, com cargos e nomes dos decisores
+
+**Pedido:** uma tabela com foco 100% nas redes inativas e não clientes: quais são as farmácias, os cargos e os nomes dos
+decisores que mapeamos.
+
+**Entrega:** arquivo novo em `COMERCIAL (NOVO)\FARMACIAS INATIVAS E NAO CLIENTES - DECISORES 15.12.2026.xlsx` (fora do git; o
+MAPA não foi mexido). Abas:
+- **RESUMO POR REDE**: uma linha por rede (tipo, UF, nº de lojas, status, última compra, nº de decisores, com foco Autopel,
+  lista de cargos e os nomes por nível: CEO/sócio, diretoria, gerência, coordenação/comprador; ★ = foco Autopel);
+- **DECISORES (1 POR LINHA)**: rede, nível, nome, cargo, foco, LinkedIn (link), confiança e onde está no MAPA;
+- **COMO FOI FEITO**: regras e fontes.
+
+**Números:** 32 redes (24 inativas, 8 não clientes), 10.125 lojas, 265 decisores, 128 com foco Autopel.
+- 25 redes do filtro da Alessandra Dayan VF (DROGARIA, INATIVO/NÃO É CLIENTE) + 7 redes com aba própria de decisores que não
+  estão nessa lista (status e lojas pelas linhas "Rede (CNPJ próprio)" da FARMACIA VF).
+- Status conferido de novo pela raiz do CNPJ no TOTVS de 15/12: nenhuma virou ATIVO. Última compra = a mais recente entre a raiz
+  no Ultimo faturamento e a data da FARMACIA VF (que inclui associadas); todas com mais de 360 dias.
+- Decisores: abas por rede (com conferência da empresa atual) > aba DECISORES 07.12 > contatos P:AD da Alessandra Dayan VF;
+  mesma pessoa (primeiro + último nome) na mesma rede aparece uma vez. Confiança: 136 confirmados, 120 a conferir, 6 aproximados,
+  4 não confirmados.
+- Fora: redes ativas (RD, Pague Menos, DPSP, Panvel, Farma Conde, Indiana, Drogaria Total, Farma Ponte…) e Lojas REDE
+  (perfumaria).
+
+**Scripts:** `mapa_final/inativas_extrai.py` (MAPA + TOTVS → mapa.pkl/alvo.pkl) → `inativas_junta.py` (junta e deduplica) →
+`inativas_planilha.py <saida.xlsx>`. Rodar numa pasta de trabalho fora do git (os pkl têm nomes).
+
+**Lições:**
+- Associação pode estar INATIVO sem nota na raiz dela: a data vem das associadas (linha da rede na FARMACIA VF).
+- Cargo com "[aproximado]"/"[conferir]" vem das anotações das buscas: tirar da planilha e levar para a coluna CONFIANÇA.
