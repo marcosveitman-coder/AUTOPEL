@@ -291,3 +291,7 @@ Pendente: o usuário decidir se usa os 9 restantes do limite nos decisores de co
 - Sem e-mail em nenhuma das 3 bases: 6 redes pequenas/associativas. Próximas tentativas: limite do Apollo renovado e créditos
   do Lusha do mês seguinte.
 - Script: `inativas_planilha.py` aceita no TSV de contatos as colunas extras rede | cargo | nível | foco para pessoa nova.
+
+**Plano de ação (15/12):** a aba TABELA 32 REDES foi copiada sozinha para `COMERCIAL (NOVO)\plano ação farmacias inativas e
+n-cliente.xlsx` (aba "PLANO DE AÇÃO"; "/" não vale em nome de arquivo no Windows, ficou "n-cliente"). Para refazer: gerar a
+planilha com `inativas_planilha.py`, abrir com openpyxl, apagar as outras abas e salvar com o nome novo (arquivo sem dinâmica).
