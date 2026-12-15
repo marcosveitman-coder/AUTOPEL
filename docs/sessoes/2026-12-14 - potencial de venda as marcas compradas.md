@@ -42,3 +42,9 @@ Scripts e dados em `scripts cruzamento/avulsos/marcas_compras/` (ver LEIA-ME.md;
 - Entraram 12 marcas (Multilaser, Alto Alegre, Knauf, Mundi, Supermax, Ouroppel, Incoterm, Tectape, Plastcor, Senhor Café, Rancheiro, Conde): 88 marcas com número. Várias buscas não acharam a página (Poliprint, KL Paper, Fatto, Fraterno, Total Tape, Morello, Inteligência).
 - Falta: repetir para as demais marcas com CNPJ sem número (~210), em lotes.
 - Lotes 1 e 2 (15/12, ~40 buscas): +22 marcas (a faixa do LinkedIn vem no trecho da busca com `includeDomains: linkedin.com`, sem precisar do Jina). Só vale se o nome da página bate com a razão e a UF. Vários resultados eram de outra empresa (ex.: Mobiloc, Vagalume, Acrinil) e foram descartados. Multinacionais (HP, Canon, Brother, Lexmark, Hikvision, Atacadão) não foram buscadas: a página é global. Script `dados/aplica_func.py` grava os números no `escolhas.py`.
+
+## Lotes 3 a 6 (15/12/2026, autorizados "todos os lotes")
+- Mais ~80 buscas Firecrawl (2 créditos cada, ~160 créditos) em 4 lotes; só entrou página do LinkedIn com nome **e** cidade/UF batendo. Multinacionais e nomes ambíguos ficaram de fora.
+- Resultado: 153 das 297 marcas com CNPJ ficaram com faixa de funcionários (eram 110). A taxa de acerto cai: sobram marcas pequenas, sem página própria.
+- Descartados por ambiguidade: Polycart, Zoom, Artpel, Uniplastic, Plastman, Edipro, Archote, Leão (bebidas ≠ alimentos), Maxfix.
+- Falta: ~140 marcas com CNPJ sem número (as menores), 99 marcas não identificadas, grupos InBetta e Newell. Créditos pagos (Apollo/ZoomInfo/Lusha) continuam não autorizados.
