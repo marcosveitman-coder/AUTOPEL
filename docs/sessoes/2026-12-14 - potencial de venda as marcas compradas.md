@@ -14,7 +14,7 @@ Feito:
 - script da planilha final (`gera.py`) escrito, **ainda não executado**.
 
 Falta:
-1. rodar de novo só `busca_rfb3.py` (a 1ª e a 2ª terminaram e estão em `dados/`);
+1. as 3 buscas na Receita terminaram e estão em `dados/` (rfb.pkl, rfb2.pkl, rfb3.pkl): não rodar de novo;
 2. completar em `escolhas.py` o que essas buscas resolverem (ex.: DAC, Multilaser, Elgin, IBBL, Talge, Propel,
    Senhor Café, Conde, Souza, Aurora, Siris, Baby e outras marcas com razão descoberta depois);
 3. rodar `gera.py` para uma planilha nova na pasta COMPRAS e conferir (matriz, filiais, somas);
