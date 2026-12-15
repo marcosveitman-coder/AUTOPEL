@@ -252,3 +252,26 @@ MAPA não foi mexido). Abas:
 **Lições:**
 - Associação pode estar INATIVO sem nota na raiz dela: a data vem das associadas (linha da rede na FARMACIA VF).
 - Cargo com "[aproximado]"/"[conferir]" vem das anotações das buscas: tirar da planilha e levar para a coluna CONFIANÇA.
+
+## Etapa 10 (15/12): LinkedIn e e-mail na tabela das 32 redes
+
+**Pedido:** acrescentar à tabela das 32 redes (principais decisores por rede) uma coluna com o LinkedIn e outra com o e-mail,
+buscando no Apollo, Lusha ou ZoomInfo.
+
+**Entrega:** no mesmo arquivo `FARMACIAS INATIVAS E NAO CLIENTES - DECISORES 15.12.2026.xlsx` (backup antes no scratchpad):
+- aba nova **TABELA 32 REDES** (1ª aba): Nº, rede, UF, lojas, status, última compra, nome, cargo, foco, LINKEDIN, E-MAIL, uma
+  linha por decisor principal (90 linhas; rede sem diretor/comprador identificado fica com uma linha avisando);
+- aba DECISORES ganhou a coluna **E-MAIL** (K) e a fonte do e-mail na FONTE NO MAPA; RESUMO conferido igual ao anterior.
+
+**Números:** 88 decisores principais; 81 com LinkedIn (7 sem perfil localizado); **30 e-mails** corporativos (Lusha, A+).
+- **Apollo** (plano Free): enriquecimento de pessoas bloqueado, um a um e em lote (nenhum crédito gasto).
+- **Lusha** (Free, 40 créditos): busca por `linkedinUrls` (até 50 por busca, 1 crédito por 25 resultados) achou 46 + 22
+  registros; e-mail revelado (1 crédito cada, `waterfallEnabled: false`) só de quem está na rede certa. Ficaram de fora registros
+  em outra empresa (indício de que a pessoa saiu: um comprador está hoje numa distribuidora, um CEO numa consultoria). Sobraram
+  6 créditos. Busca por nome + domínio para os 7 sem LinkedIn não achou ninguém.
+- **ZoomInfo**: acha a pessoa (FULL_MATCH), mas o plano não devolve e-mail nem links.
+
+**Script:** `inativas_planilha.py <saida.xlsx> [contatos.tsv]`; o TSV (nome | linkedin | email | fonte | principal) fica fora
+do git em `mapa_final/dados/inativas_contatos_1512.tsv`. A chave é nome + link (há homônimos em redes diferentes).
+
+**Pendente:** e-mail dos outros 58 (exige plano pago ou mais créditos do Lusha); validar os e-mails antes de envio em massa.

@@ -3,6 +3,13 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter as L
 SAIDA = sys.argv[1]
+# opcional: contatos.tsv (local, fora do git) = nome | linkedin | email | fonte_email | principal(1/0)
+CONT = {}
+if len(sys.argv) > 2:
+    for ln in list(open(sys.argv[2], encoding='utf-8'))[1:]:
+        c = ln.rstrip('\n').split('\t')
+        if len(c) >= 5: CONT[(c[0].strip().lower(), c[1].strip())] = dict(email=c[2], fonte=c[3], principal=c[4] == '1')
+cont = lambda p: CONT.get((p['nome'].strip().lower(), (p['link'] or '').strip()), {})  # nome + link: há homônimos em redes diferentes
 alvo = pickle.load(open('alvo.pkl', 'rb')); pes = pickle.load(open('pessoas.pkl', 'rb'))
 pes = [p for p in pes if not p['nome'].lower().startswith('drogarias ')]
 for p in pes:
@@ -64,7 +71,7 @@ wd = wb.create_sheet('DECISORES (1 POR LINHA)')
 wd['A1'] = 'DECISORES DAS FARMÁCIAS INATIVAS E NÃO CLIENTES – uma pessoa por linha'; wd['A1'].font = fonte(size=14, bold=True, color=C['tit'])
 wd['A2'] = 'CONFIANÇA: CONFIRMADO = empresa atual conferida no perfil ou na base de pessoas por empresa; A CONFERIR = achado na busca, sem conferência; APROXIMADO = cargo só pelo trecho do buscador; NÃO CONFIRMADO = pode ter saído da rede.'
 wd['A2'].font = fonte(size=8, color=C['cinza'])
-cd = ['REDE', 'TIPO', 'UF', 'Nº DE LOJAS', 'STATUS AUTOPEL', 'NÍVEL', 'NOME', 'CARGO', 'FOCO AUTOPEL', 'LINKEDIN', 'CONFIANÇA', 'FONTE NO MAPA']
+cd = ['REDE', 'TIPO', 'UF', 'Nº DE LOJAS', 'STATUS AUTOPEL', 'NÍVEL', 'NOME', 'CARGO', 'FOCO AUTOPEL', 'LINKEDIN', 'E-MAIL', 'CONFIANÇA', 'FONTE NO MAPA']
 for j, c in enumerate(cd, 1):
     x = wd.cell(4, j, c); x.font = fonte(bold=True, color=C['branco']); x.fill = F(C['tit']); x.alignment = Alignment(wrap_text=True, vertical='center', horizontal='center'); x.border = borda
 r = 4
@@ -72,16 +79,45 @@ for k in ordem:
     ps = sorted([p for p in pes if p['rede'] == k], key=lambda p: (NIV.index(p['nivel']), p['foco'] != 'SIM', p['nome']))
     for p in ps:
         r += 1; a = alvo[k]
-        vals = [bonito(k), tipo(k), a['uf'], a['lojas'], a['st_mapa'], p['nivel'], p['nome'], re.sub(r'\s+', ' ', p['cargo']), p['foco'] or '', p['link'] or 'perfil não localizado', p['confianca'], p['fontes']]
+        vals = [bonito(k), tipo(k), a['uf'], a['lojas'], a['st_mapa'], p['nivel'], p['nome'], re.sub(r'\s+', ' ', p['cargo']), p['foco'] or '', p['link'] or 'perfil não localizado', cont(p).get('email', ''), p['confianca'], p['fontes'] + (' · e-mail: ' + cont(p)['fonte'] if cont(p).get('fonte') else '')]
         for j, v in enumerate(vals, 1):
-            x = wd.cell(r, j, v); x.font = fonte(); x.border = borda; x.alignment = Alignment(vertical='top', wrap_text=j in (1, 8, 12))
+            x = wd.cell(r, j, v); x.font = fonte(); x.border = borda; x.alignment = Alignment(vertical='top', wrap_text=j in (1, 8, 13))
             if r % 2 == 0: x.fill = F(C['zebra'])
         if p['link']:
             h = wd.cell(r, 10); h.hyperlink = p['link']; h.font = fonte(color=C['ciano'], underline='single')
+        if cont(p).get('email'):
+            h = wd.cell(r, 11); h.hyperlink = 'mailto:' + cont(p)['email']; h.font = fonte(color=C['ciano'], underline='single')
         if p['foco']: wd.cell(r, 9).font = fonte(bold=True, color=C['ciano'])
         st = wd.cell(r, 5); st.font = fonte(bold=True, color=C['petro'] if a['st_mapa'] == 'INATIVO' else C['cinza'])
-for j, w in enumerate([30, 13, 5, 9, 14, 20, 26, 48, 9, 40, 15, 34], 1): wd.column_dimensions[L(j)].width = w
+for j, w in enumerate([30, 13, 5, 9, 14, 20, 26, 48, 9, 40, 34, 15, 34], 1): wd.column_dimensions[L(j)].width = w
 wd.freeze_panes = 'H5'; wd.auto_filter.ref = f'A4:{L(len(cd))}{r}'
+# ---------- TABELA 32 REDES (principais decisores, com LinkedIn e e-mail) ----------
+if CONT:
+    wt = wb.create_sheet('TABELA 32 REDES', 0)
+    wt['A1'] = 'FARMÁCIAS INATIVAS E NÃO CLIENTES – PRINCIPAIS DECISORES, LINKEDIN E E-MAIL'; wt['A1'].font = fonte(size=14, bold=True, color=C['tit'])
+    wt['A2'] = 'Principais decisores por rede (direção e quem compra). ★ = foco Autopel. E-mail corporativo pelo Lusha (confiança A+, 15/12/2026); em branco = não achado (Apollo e ZoomInfo do plano atual não liberam e-mail). Lista completa na aba DECISORES.'
+    wt['A2'].font = fonte(size=8, color=C['cinza'])
+    ct = ['Nº', 'REDE', 'UF', 'Nº DE LOJAS', 'STATUS AUTOPEL', 'ÚLTIMA COMPRA', 'NOME', 'CARGO', 'FOCO', 'LINKEDIN', 'E-MAIL']
+    for j, c in enumerate(ct, 1):
+        x = wt.cell(4, j, c); x.font = fonte(bold=True, color=C['branco']); x.fill = F(C['tit']); x.alignment = Alignment(wrap_text=True, vertical='center', horizontal='center'); x.border = borda
+    r = 4; nem = 0
+    for i, k in enumerate(ordem, 1):
+        a = alvo[k]
+        ps = sorted([p for p in pes if p['rede'] == k and cont(p).get('principal')], key=lambda p: (NIV.index(p['nivel']), p['foco'] != 'SIM', p['nome'])) or [None]
+        for p in ps:
+            r += 1
+            vals = [i, bonito(k), a['uf'], a['lojas'], a['st_mapa'], ultima(k)] + ([p['nome'], re.sub(r'\s+', ' ', p['cargo']), '★' if p['foco'] else '', p['link'] or 'perfil não localizado', cont(p).get('email', '')] if p else ['sem diretor ou comprador identificado', '', '', '', ''])
+            for j, v in enumerate(vals, 1):
+                x = wt.cell(r, j, v); x.font = fonte(); x.border = borda; x.alignment = Alignment(vertical='top', wrap_text=j in (2, 8), horizontal='center' if j in (1, 3, 4, 5, 6, 9) else 'left')
+                if i % 2 == 0: x.fill = F(C['zebra'])
+            wt.cell(r, 2).font = fonte(bold=True, color=C['tit']); wt.cell(r, 4).number_format = '#,##0'
+            wt.cell(r, 5).font = fonte(bold=True, color=C['petro'] if a['st_mapa'] == 'INATIVO' else C['cinza'])
+            if p and p['link']: h = wt.cell(r, 10); h.hyperlink = p['link']; h.font = fonte(color=C['ciano'], underline='single')
+            if p and cont(p).get('email'): nem += 1; h = wt.cell(r, 11); h.hyperlink = 'mailto:' + cont(p)['email']; h.font = fonte(color=C['ciano'], underline='single')
+            if p and p['foco']: wt.cell(r, 9).font = fonte(bold=True, color=C['ciano'])
+    for j, w in enumerate([5, 30, 5, 9, 14, 15, 28, 46, 6, 42, 36], 1): wt.column_dimensions[L(j)].width = w
+    wt.freeze_panes = 'C5'; wt.auto_filter.ref = f'A4:K{r}'; wt.row_dimensions[4].height = 30
+    print('tabela 32 redes:', r - 4, 'linhas,', nem, 'e-mails')
 # ---------- COMO LER ----------
 wc = wb.create_sheet('COMO FOI FEITO')
 txt = ['COMO FOI FEITO (15/12/2026)', '',
@@ -97,6 +133,9 @@ txt = ['COMO FOI FEITO (15/12/2026)', '',
  '  • A mesma pessoa em mais de uma fonte aparece uma vez (coluna FONTE NO MAPA mostra onde está).',
  '  • FOCO AUTOPEL (★) = cargo de compras, suprimentos, logística, CD, despesas/indiretas, manutenção ou facilities: quem compra ou usa etiqueta, bobina e embalagem.',
  '  • Antes da abordagem, confirmar no LinkedIn os nomes marcados A CONFERIR, APROXIMADO ou NÃO CONFIRMADO.']
+if CONT: txt += ['E-mails (15/12/2026): só dos principais decisores, pelo Lusha (busca pelo link do LinkedIn; revelado só quando a pessoa está na rede certa; confiança A+).',
+ '  • Apollo (plano gratuito) não libera enriquecimento de pessoas; ZoomInfo acha a pessoa mas o plano não libera o e-mail.',
+ '  • E-mail em branco = não achado nessas bases. Antes de um envio em massa, validar os e-mails.']
 for i, t in enumerate(txt, 1):
     x = wc.cell(i, 1, t); x.font = fonte(size=12 if i == 1 else 10, bold=i == 1, color=C['tit'] if i == 1 else '000000')
 wc.column_dimensions['A'].width = 160
