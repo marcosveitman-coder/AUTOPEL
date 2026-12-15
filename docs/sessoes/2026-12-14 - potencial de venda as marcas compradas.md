@@ -14,7 +14,7 @@ Feito:
 - script da planilha final (`gera.py`) escrito, **ainda não executado**.
 
 Falta:
-1. rodar de novo `busca_rfb2.py` e `busca_rfb3.py` (estavam rodando ao desligar; ~12 min cada);
+1. rodar de novo só `busca_rfb3.py` (a 1ª e a 2ª terminaram e estão em `dados/`);
 2. completar em `escolhas.py` o que essas buscas resolverem (ex.: DAC, Multilaser, Elgin, IBBL, Talge, Propel,
    Senhor Café, Conde, Souza, Aurora, Siris, Baby e outras marcas com razão descoberta depois);
 3. rodar `gera.py` para uma planilha nova na pasta COMPRAS e conferir (matriz, filiais, somas);
