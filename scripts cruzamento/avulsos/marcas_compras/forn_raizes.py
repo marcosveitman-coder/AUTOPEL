@@ -36,6 +36,9 @@ if __name__ == '__main__':
         res[m] = []
         for f, val in v['forn']:
             cg = reg.get(nz(f), [])
+            if not cg and '\ufffd' in f:  # acento quebrado no nome das compras: casa com qualquer letra no lugar
+                pad = re.compile('^' + ''.join('[A-Z0-9 ]?' if ch == '\ufffd' else re.escape(nz(ch)) if ch.strip() else ' ' for ch in f.upper()) + '$')
+                cg = next((v for k, v in reg.items() if pad.match(k)), [])
             res[m].append([f, val, cg])
             raizes |= {c[:8] for c in cg if len(c) == 14}
     json.dump(res, open(os.path.join(DADOS, 'res_forn.json'), 'w', encoding='utf-8'), ensure_ascii=False)

@@ -69,3 +69,9 @@ Entrada: `Cadastros de Fornecedores.xlsx` (A2_COD, A2_NOME, A2_CGC; 13.366 linha
 - Números: Confirmado 229 → 272; Não identificada 99 → 92; com CNPJ 297 → 304; com funcionários numéricos 166.
 
 Lição: o cadastro de fornecedores dá o CNPJ **de quem vende à Autopel**, que é a dona da marca só quando o fornecedor é o fabricante.
+
+### Fechamento (15/12/2026)
+- Fornecedores com acento quebrado (`\ufffd`) agora casam com o cadastro: 940 de 940 com CNPJ; uma raiz nova buscada na Receita.
+- Uma marca com o nome igual ao de outra empresa em UF diferente: o CNPJ do cadastro é o de quem vende à Autopel e passou a valer (Confirmado); a faixa de funcionários achada era da outra empresa e foi retirada.
+- Números finais: Confirmado 273, Provável 15, Conferir 31, Não identificada 92; 304 com CNPJ; 165 com faixa de funcionários.
+- Pendente (precisa do usuário): dizer quais das 92 marcas sem dona são marcas próprias dos fornecedores; funcionários das marcas pequenas sem página pública.

@@ -146,6 +146,11 @@ Fontes de dados fora desta pasta (só leitura):
   (`avulsos/tiktok_shop/ramo.py`); vários candidatos = em branco. LinkedIn de loja pequena: buscar **pelo nome da loja** na conta do usuário (~1 em 10 tem
   alguém), nunca pelo nome do sócio; link só do perfil confirmado (`tiktok_shop/LEIA-ME.md`). Sem login: WebSearch com
   `allowed_domains: ["linkedin.com"]` (~4%). Loja com nome de marca famosa pode ser revendedor: conferir a razão social.
+- **Marcas que a Autopel compra** (14–15/12; `avulsos/marcas_compras/`): o **cadastro de fornecedores do Protheus**
+  (`Cadastros de Fornecedores.xlsx`: A2_NOME, A2_CGC) dá o CNPJ certo de quem **vende** à Autopel; ligar pelo nome do
+  fornecedor das compras (`forn_raizes.py`). Só vale como dona da marca quando o fornecedor é o fabricante (revenda e
+  distribuidor ficam como "outra empresa"). Nome igual com CNPJ diferente do escolhido: conferir na Receita antes de trocar.
+  Nome com acento quebrado (`\ufffd`) casa com letra qualquer no lugar. Funcionários: faixa do LinkedIn por Jina (grátis).
 - **CNPJ vindo de base de terceiros** (ex.: Neoway): validar o dígito verificador. Cerca de 28% vieram corrompidos;
   a razão social costuma estar certa e serve para corrigir.
 
