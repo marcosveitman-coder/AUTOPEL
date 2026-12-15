@@ -13,13 +13,19 @@ Feito:
 - funcionários pesquisados em fontes públicas para as maiores marcas e várias empresas grandes;
 - script da planilha final (`gera.py`) escrito, **ainda não executado**.
 
+## Retomada em 15/12/2026
+- `escolhas.py` completado com as marcas resolvidas pelas buscas 2 e 3 (Multilaser, Plastcor, Lightsweet, Propel, IBBL,
+  Nutriex, Rancheiro, Florença etc.; as de indício fraco entram como "Conferir").
+- `gera.py` rodado: 420 marcas. Confirmado 229, Provável 39, Conferir 44, marca própria 2 (14,3% do consumo),
+  não é marca 7, não identificada 99 (4,3% do consumo). 297 com CNPJ; 76 com nº de funcionários.
+- Planilha gravada na pasta COMPRAS (abas Marcas, Resumo, Como ler). Tramontina, 3M e BIC conferidos (grupo somado).
+- `candidatos.py` e `q.py` agora leem também a 3ª busca (`rfb3.pkl`); `SO_FALTA=1` lista só as marcas sem escolha.
+
 Falta:
-1. as 3 buscas na Receita terminaram e estão em `dados/` (rfb.pkl, rfb2.pkl, rfb3.pkl): não rodar de novo;
-2. completar em `escolhas.py` o que essas buscas resolverem (ex.: DAC, Multilaser, Elgin, IBBL, Talge, Propel,
-   Senhor Café, Conde, Souza, Aurora, Siris, Baby e outras marcas com razão descoberta depois);
-3. rodar `gera.py` para uma planilha nova na pasta COMPRAS e conferir (matriz, filiais, somas);
-4. conferir os grupos com várias empresas (Tramontina, InBetta, Newell);
-5. atualizar o CLAUDE.md se surgir armadilha nova e versionar.
+1. funcionários: só 76 marcas têm número; o resto "não encontrado" ou vazio. Completar com Apollo/ZoomInfo/Lusha
+   **só se o usuário autorizar o gasto de créditos**;
+2. as 99 marcas não identificadas (marcas pequenas, 4,3% do consumo): pesquisa à mão se o usuário quiser;
+3. conferir InBetta e Newell (grupos com várias empresas).
 
 ## Regras usadas
 - Filiais = estabelecimentos ativos menos a matriz; fábricas = estabelecimentos ativos com CNAE industrial.

@@ -13,6 +13,12 @@ try:
     S.update(S2)
 except FileNotFoundError:
     pass
+try:
+    E3, S3 = pickle.load(open('rfb3.pkl', 'rb'))
+    E.update(E3)
+    S.update(S3)
+except FileNotFoundError:
+    pass
 
 
 def mostra(r):

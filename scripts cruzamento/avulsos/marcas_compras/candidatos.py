@@ -16,6 +16,13 @@ try:
 except FileNotFoundError:
     E2, F, extras = {}, [], None
 
+try:
+    E3, S3 = pickle.load(open('rfb3.pkl', 'rb'))
+    E = {**E, **E3}
+    S = {**S, **S3}
+except FileNotFoundError:
+    pass
+
 m = json.load(open('marcas.json', encoding='utf-8'))
 M = m if isinstance(m, dict) else {x['marca']: x for x in m}
 mp = mapa.carrega()
@@ -75,6 +82,10 @@ def cand(marca):
 
 if __name__ == '__main__':
     ordem = sorted(M, key=lambda k: -M[k]['media'])
+    if _os.environ.get('SO_FALTA'):
+        import escolhas
+        _e = escolhas.carrega()
+        ordem = [k for k in ordem if k not in _e]
     ini, fim = int(sys.argv[1]), int(sys.argv[2])
     n = int(sys.argv[3]) if len(sys.argv) > 3 else 3
     for i, marca in enumerate(ordem[ini:fim], ini + 1):
