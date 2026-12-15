@@ -275,3 +275,8 @@ buscando no Apollo, Lusha ou ZoomInfo.
 do git em `mapa_final/dados/inativas_contatos_1512.tsv`. A chave é nome + link (há homônimos em redes diferentes).
 
 **Pendente:** e-mail dos outros 58 (exige plano pago ou mais créditos do Lusha); validar os e-mails antes de envio em massa.
+
+**Apollo pela tela (15/12, depois):** o bloqueio é só da automação (API) no plano Free. Com o usuário logado no navegador
+embutido, o botão "Access email" da busca de pessoas funciona: 1 crédito por e-mail achado, "No email" não cobra. O topo mostra
+um limite "Email enrichment N / 10". Teste: 1 sem e-mail, 1 e-mail verificado (CEO de uma rede) → **31 e-mails** na planilha.
+Pendente: o usuário decidir se usa os 9 restantes do limite nos decisores de compras sem e-mail.
